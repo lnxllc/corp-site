@@ -3,7 +3,8 @@
 このファイルはスケジュールタスク `corp-site-daily-article` の作業記録です。
 **サイトのコンテンツではありません。**デプロイ対象から外して問題ありません（.gitignore推奨）。
 
-- 最終更新：2026-11-30（SEO・SNS各1本追加）
+- 最終更新：2026-11-30（週次SEO/AIOタスクから手動依頼で広告1本追加：採用のInstagram広告）
+- （旧）最終更新：2026-11-30（SEO・SNS各1本追加）
 - （旧）最終更新：2026-11-27（計測・Webマーケ各1本追加）
 - （旧）最終更新：2026-11-26（LP改善・AI活用各1本追加）
 - （旧）最終更新：2026-11-25（SEO・SNS各1本追加）
@@ -315,6 +316,7 @@ URL: https://docs.google.com/spreadsheets/d/1YPnb1N7CUmTAVhDuK-HosQ4Incg72eFLPNZ
 | 2026-11-27 | 問い合わせ数 頭打ち（原因） | Search Console（28日）で「問い合わせ 数 頭打ち」表示4・平均28.5位。既存のexisting-customer-revenue-designは既存顧客施策が主題で、問い合わせ数の頭打ちの原因の切り分けに答えていない | J-Net21のQ&A（受注率・反響率が主題）・仁頼（2026-04、「増やす方法10選」でアクセス不足/CVR不足の2分割のみ）・マスタング（チャットボットの営業記事）・StockSun。伸びた後に止まった場合の切り分け（入口別の流入×転換率、Search Console・Googleトレンドで需要の上限か自社要因か）を示すページが無い | column/web-marketing/inquiries-plateau-causes/ |
 | 2026-11-30 | FAQ リッチリザルト 表示されない | Search Console（28日、903行）で3語以上の未カバークエリは見当たらず（ai overview 表示 されない・chatgpt 古い情報 修正等は既存記事あり）。「FAQ 構造化データ リッチリザルト 表示されない」は検索結果に実在する悩みで、既存のstructured-data-for-aiはFAQの表示終了に触れていない | Google公式（2023-08ブログ・更新履歴）、issoh（日本語解説）、英語ニュース（seroundtable・bluehost・dev.to）。日本語で2026年5月7日の表示終了まで踏まえ、確認手順・消すべきか・QAPageへのすり替えNGを一体で示す記事が無い | column/seo/faq-rich-results-not-showing/ |
 | 2026-11-30 | YouTube 登録者 増えなくなった（急に増えなくなった） | Search Console（28日）で「youtube 登録者 急に増えなくなった」表示11・平均7.5位。既存のyoutube-subscribers-sudden-drop（減少）・youtube-shorts-views-not-growing（ショート再生）は、伸び止まりの切り分けに正面から答えていない | リベシティのノウハウ図書館（個人の投稿・収益指標が中心）、YouTubeヘルプ（登録者数の確認）、英語のvidIQ。省略表記の単位・増加と解除の分解・動画別の数え方の違いを踏まえた企業向けの切り分けが無い | column/sns-marketing/youtube-subscribers-stopped-growing/ |
+| 2026-11-30 | 採用 Instagram広告 費用（自社採用） | 週次SEO/AIOレポート（11/30）で、11/23週の実需3件のうち2件が採用・学生集客向けの広告相談だったため代表承認のうえ追加。既存のrecruit-hr-adsは人材紹介会社の求職者集客が主題で、企業の自社採用の費用・応募単価の逆算に答えていない。送客先はad-lp |
 
 **メモ（2026-11-13）**：前回(11-12)の送客先はaio-lp/marke-comon-lpだったため、今回は前回未使用のad-lp（advertising）とcontact.html（sns-marketing）を使用。ad-lp（スタート33,000円〜・通常10万円〜/出稿50万以上は20%・簡易LP10万円〜・最低6か月）とcontact.htmlは10/21更新のまま変更なし。column合計312本（seo58＋クロス掲載1／ai-katsuyo41／advertising66／web-marketing60／lp-improvement27／sns-marketing32／analytics28）、sitemapのcolumn記事URLは312件。titleは全角換算で31.0／29.5。Search Consoleは読めた（Chrome接続、738行。今回のKWに直接のクエリはなし）。自社実績は両記事とも該当なし（画像マスタ05は読込済み。work19は「LTV最適化」で無効クリックの文脈と異なるため不使用）。FVスクショ対象記事なし。出典：Google 広告 ヘルプ（42995・11182074・16826168）、YouTube ヘルプ（12942217・2991785）、Impress Watch（2133635）。**気づき**：YouTubeは2026-08-24から全形式で再生開始時点を視聴回数として数える方式に変更（公式ヘルプ）。既存のshort-video-platform-strategyなどで旧カウント前提の記述があれば週次リライト候補。次回はaio-lp・marke-comon-lp・contact.html?type=ai優先。
 
