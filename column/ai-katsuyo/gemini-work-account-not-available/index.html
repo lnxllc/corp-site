@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8"/>
+<title>Geminiが会社のアカウントで使えない原因と確認手順 | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/ai-katsuyo/gemini-work-account-not-available/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Geminiが会社のアカウントで使えない原因と確認手順 | LnX合同会社"/>
+<meta property="og:description" content="会社のGoogleアカウント（Google Workspace）でGeminiが使えないときの原因を6つに整理。アプリに入れない・GmailやドキュメントでGeminiが出ない・社内ファイルを読めないの3パターンの見分け方、社員の立場で確かめる手順、管理者に伝えることまで解説します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/ai-katsuyo/gemini-work-account-not-available/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Geminiが会社のアカウントで使えない原因と確認手順 | LnX合同会社"/>
+<meta name="twitter:description" content="会社のGoogleアカウント（Google Workspace）でGeminiが使えないときの原因を6つに整理。アプリに入れない・GmailやドキュメントでGeminiが出ない・社内ファイルを読めないの3パターンの見分け方、社員の立場で確かめる手順、管理者に伝えることまで解説します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="会社のGoogleアカウント（Google Workspace）でGeminiが使えないときの原因を6つに整理。アプリに入れない・GmailやドキュメントでGeminiが出ない・社内ファイルを読めないの3パターンの見分け方、社員の立場で確かめる手順、管理者に伝えることまで解説します。" name="description"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Geminiが会社のアカウントで使えない原因と確認手順",
+  "description": "会社のGoogleアカウント（Google Workspace）でGeminiが使えないときの原因を6つに整理。アプリに入れない・GmailやドキュメントでGeminiが出ない・社内ファイルを読めないの3パターンの見分け方、社員の立場で確かめる手順、管理者に伝えることまで解説します。",
+  "url": "https://lnx.co.jp/column/ai-katsuyo/gemini-work-account-not-available/",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/ai-katsuyo/gemini-work-account-not-available/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI活用",
+      "item": "https://lnx.co.jp/column/ai-katsuyo/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Geminiが会社のアカウントで使えない原因と確認手順",
+      "item": "https://lnx.co.jp/column/ai-katsuyo/gemini-work-account-not-available/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "個人のアカウントでは使えるのに、会社のアカウントだけ使えません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仕事用のアカウントでGeminiを使うには、管理者がGeminiへのアクセスを有効にしていることと、利用者が18歳以上であることが必要です。個人のアカウントとは条件が違うため、会社の管理者に設定を確認してもらってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "管理者にオンにしてもらったのに、まだ使えません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "管理者向けのヘルプでは、設定の反映に最長で24時間ほどかかることがあると説明されています。時間をおいてから、ログアウトとログインをやり直して試してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gmailの中でだけGeminiが出てきません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gmailやドキュメントなどの中のGeminiは、Geminiアプリとは別に、サービスごとにオン・オフが管理されています。また、スマート機能とカスタマイズが有効になっている必要があります。自分のスマート機能の設定を確認し、それでも出ない場合は管理者に相談してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Geminiが社内のファイルの内容を答えてくれません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Geminiが使えるのは、自分が開ける範囲のデータだけです。ファイルのオーナーがダウンロード・コピー・印刷を許可していない場合は、共有されていてもGeminiはそのファイルにアクセスできません。管理者がGeminiによるデータの利用を制限している場合もあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スマホのGeminiアプリだけ使えません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Androidの仕事用プロファイルでは、モバイルアプリを開くとブラウザのgemini.google.comに転送されます。Businessエディションでモバイルアプリを使うには、ビジネス用のメールアドレスでの登録か、ドメインの所有権の証明が必要です。管理者がデバイスの管理設定でアプリを止めている場合もあります。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/ai-katsuyo/">AI活用</a>
+<span class="sep">/</span>
+<span class="cur">Geminiが会社のアカウントで使えない原因と確認手順</span>
+</nav>
+<p class="article-hero__kicker"><span></span>AI活用</p>
+<h1 class="article-hero__title">Geminiが会社のアカウントで<br/>使えない原因と確認手順</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-03">2026年12月3日</time>
+<span class="article-hero__tag">AI活用</span><span class="article-hero__tag">Gemini</span><span class="article-hero__tag">Google Workspace</span>
+</div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>「Geminiが使えない」の3つのパターンと、それぞれに関係する設定</li>
+<li>会社のアカウントでGeminiが使えない主な原因6つ</li>
+<li>社員の立場で、自分で確かめる手順</li>
+<li>管理者に伝えることと、管理コンソールで見る場所</li>
+</ul>
+</div>
+<p>個人のGoogleアカウントではGeminiを使えるのに、会社のアカウントに切り替えると開けない。Gmailやドキュメントの中にGeminiのボタンが出てこない。この記事は、そんな状況で困っている社員の方と、相談を受けた社内の担当者の方に向けて、原因の見分け方と確認の手順を整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>会社のGoogleアカウント（Google Workspace）でGeminiが使えないときは、多くの場合、不具合ではなく<strong>管理者の設定か、契約しているエディションの違い</strong>が原因です。仕事用のアカウントでGeminiを使うには、管理者がアクセスを有効にしていることと、利用者が18歳以上であることが必要です。まず「Geminiのアプリに入れない」「GmailやドキュメントでGeminiが出ない」「使えるが社内のファイルを読めない」のどれかを切り分けてください。設定を変えられるのは管理者だけなので、どの画面で何が起きたかをまとめて伝えるのが近道です。個人のアカウントで代用するのは、社内のルールを確認してからにしてください。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#pattern">まず「どこで使えないか」を3つに分ける</a></li><li><a href="#cause">会社のアカウントで使えない主な原因6つ</a></li><li><a href="#steps">社員の立場で自分で確かめる手順</a></li><li><a href="#admin">管理者に伝えることと、管理者が見る場所</a></li><li><a href="#personal">個人のアカウントで代用する前に確認すること</a></li><li><a href="#still">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="pattern">まず「どこで使えないか」を3つに分ける</h2>
+<p>「Geminiが使えない」と一口に言っても、関係する設定は場所によって違います。Googleの管理者向けヘルプでは、gemini.google.comのウェブアプリ、AndroidとiOSのモバイルアプリ、Gemini in Chromeなどをまとめて「Geminiアプリ」と呼び、GmailやドキュメントなどのWorkspaceサービスの中のGemini機能とは別に管理されています（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。</p>
+<table class="compare-table">
+<thead><tr><th>パターン</th><th>よくある症状</th><th>主に関係する設定</th></tr></thead>
+<tbody>
+<tr><td>A. Geminiアプリに入れない</td><td>gemini.google.comで「このサービスにアクセスできない」と出る。スマホのアプリが使えない</td><td>管理者のGeminiアプリの設定、エディション、年齢</td></tr>
+<tr><td>B. Gmail・ドキュメント等でGeminiが出ない</td><td>サイドパネルにGeminiのボタンが無い。一部のアプリだけ使えない</td><td>Workspaceサービスごとの機能の設定、スマート機能</td></tr>
+<tr><td>C. 使えるが社内のデータを読めない</td><td>Geminiに聞いても、ドライブのファイルやメールの内容を答えられない</td><td>Workspaceデータへのアクセスの制御、ファイルの共有設定</td></tr>
+</tbody>
+</table>
+<p>自分がどのパターンに当てはまるかを先に決めておくと、管理者に相談するときも話が早く進みます。</p>
+
+<h2 id="cause">会社のアカウントで使えない主な原因6つ</h2>
+<h3>1. 管理者がGeminiアプリをオフにしている</h3>
+<p>Google Workspaceでは、組織内でGeminiアプリを使えるユーザーを管理者が決めます。設定は組織全体だけでなく、部署などの組織部門やグループごとに変えられ、グループの設定は組織部門の設定より優先されます（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。「同じ会社の人は使えているのに自分だけ使えない」ときは、所属している部署やグループの設定が違う可能性があります。</p>
+<h3>2. 契約しているエディションの違い</h3>
+<p>Geminiアプリは、ほとんどのGoogle Workspaceエディションでデータ保護を備えた「コアサービス」として使えますが、一部のエディションでは「追加サービス」という別の扱いになり、適用される規約やデータの扱いも変わります（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。また、Workspaceサービスごとに管理者がGemini機能をオン・オフできるのは、対応しているエディションに限られます（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/manage-access-to-gemini-features-in-workspace-services?hl=ja" target="_blank" rel="noopener">Workspace サービスでの Gemini 機能へのアクセスを管理する｜Google Workspace Help</a>）。同じ「会社のGoogleアカウント」でも、契約の内容で使える範囲が違う点に注意してください。</p>
+<h3>3. 年齢の要件を満たしていない</h3>
+<p>Geminiのヘルプでは、仕事用のアカウントでGeminiを使うには18歳以上である必要があると説明されています（出典：<a href="https://support.google.com/gemini/answer/13278668?hl=ja" target="_blank" rel="noopener">Gemini アプリへのログインに必要なもの｜Gemini アプリ ヘルプ</a>）。管理者向けのヘルプでも、初期設定でGeminiアプリを使えるのは、対象のライセンスが割り当てられている18歳以上のユーザーとされています（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。</p>
+<h3>4. スマート機能がオフになっている</h3>
+<p>GmailやドキュメントなどのWorkspaceサービスの中でGeminiを使うには、スマート機能とカスタマイズが有効になっている必要があります（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/manage-access-to-gemini-features-in-workspace-services?hl=ja" target="_blank" rel="noopener">Workspace サービスでの Gemini 機能へのアクセスを管理する｜Google Workspace Help</a>）。スマート機能の設定はユーザー側でも変えられるため（出典：<a href="https://support.google.com/a/users/answer/17010577?hl=ja" target="_blank" rel="noopener">Gemini による Workspace データへのアクセスのコントロール｜Google Workspace ラーニング センター</a>）、過去に自分でオフにしていると、Geminiのボタンが出てこないことがあります。</p>
+<h3>5. 設定の変更がまだ反映されていない</h3>
+<p>管理者がGeminiアプリへのアクセスを許可しても、反映までに最長で24時間ほどかかることがあります（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。「さっきオンにしてもらったのに使えない」場合は、時間をおいてから試します。</p>
+<h3>6. Workspaceのデータへのアクセスが制限されている</h3>
+<p>Geminiは使えるのに社内のファイルやメールを読めない場合は、データ側の制限を疑います。管理者は、Geminiがドライブのファイルやメールなどのデータを使えないように制限できます。また、ファイルのオーナーがダウンロード・コピー・印刷を許可していない場合は、そのファイルが共有されていてもGeminiはアクセスできず、委任された他人の受信トレイのメッセージにもアクセスできません（出典：<a href="https://support.google.com/a/users/answer/17010577?hl=ja" target="_blank" rel="noopener">Gemini による Workspace データへのアクセスのコントロール｜Google Workspace ラーニング センター</a>）。</p>
+<div class="highlight-card highlight-card--warning">
+<p><strong>スマホやChromeだけ使えないときの補足：</strong>Androidの仕事用プロファイルでGeminiモバイルアプリを開くと、ブラウザのgemini.google.comに転送されます。Businessエディションでモバイルアプリを使うには、ビジネス用のメールアドレスでの登録か、ドメインの所有権の証明が必要です。また、Gemini in Chromeは、米国でChromeにログインしていることや、Chromeの既定の言語が英語（米国）であることなどが利用条件として挙げられています（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。</p>
+</div>
+
+<h2 id="steps">社員の立場で自分で確かめる手順</h2>
+<p>管理者に相談する前に、社員の立場で確かめられることを順に見ていきます。設定を変えずに確かめられる範囲だけで進められます。</p>
+<ol>
+<li><strong>ログイン中のアカウントを確かめる：</strong>画面右上のアイコンから、会社のアカウントでログインしているかを確認します。個人と会社のアカウントを同じブラウザで切り替えていると、意図しないアカウントで開いていることがあります。</li>
+<li><strong>表示されたメッセージを控える：</strong>gemini.google.comを開き、出てきたメッセージを画面の写真で残します。「このサービスにアクセスできない」と出る場合、ヘルプでは、管理者がGeminiへのアクセスを有効にしている仕事用アカウントであることが利用の条件だと説明されています（出典：<a href="https://support.google.com/gemini/answer/13278668?hl=ja" target="_blank" rel="noopener">Gemini アプリへのログインに必要なもの｜Gemini アプリ ヘルプ</a>）。</li>
+<li><strong>同僚と比べる：</strong>同じ部署の人、別の部署の人が使えるかを聞きます。部署によって違うなら、組織部門やグループごとの設定の違いが考えられます。</li>
+<li><strong>Gmailなどの中だけ使えないなら、スマート機能を見る：</strong>Gmailの設定で、スマート機能が有効になっているかを確認します。</li>
+<li><strong>特定のファイルだけ読めないなら、ファイルの設定を見る：</strong>そのファイルのオーナーに、ダウンロード・コピー・印刷を制限していないかを確かめます。</li>
+<li><strong>別のブラウザやシークレットウィンドウで試す：</strong>拡張機能や保存されたログイン情報の影響を外して、同じ症状が出るかを見ます。</li>
+</ol>
+<div class="checklist">
+<p class="checklist__title">管理者に相談する前のチェックリスト</p>
+<ul>
+<li>会社のアカウントでログインしていることを確認した</li>
+<li>使えないのはA（アプリ）・B（Gmail等の中）・C（データを読めない）のどれかを決めた</li>
+<li>表示されたメッセージを画面の写真で残した</li>
+<li>同僚（同じ部署・別の部署）が使えるかを聞いた</li>
+<li>いつから使えないか、以前は使えていたかを整理した</li>
+</ul>
+</div>
+
+<h2 id="admin">管理者に伝えることと、管理者が見る場所</h2>
+<p>Geminiを使えるようにする設定は、社員の側では変えられません。管理者には、「使えない場所（A・B・Cのどれか）」「表示されたメッセージ」「使っているアカウント」「いつから使えないか」「同僚が使えるかどうか」の5点をまとめて伝えると、話が早く進みます。</p>
+<div class="highlight-card">
+<p><strong>依頼の例：</strong>「会社のアカウント（自分のメールアドレス）で、gemini.google.comを開くと『このサービスにアクセスできない』と表示されます。12月3日から試していて、同じ部署の◯◯さんも使えませんが、別の部署の△△さんは使えています。業務で文章の下書きに使いたいので、利用できるか確認をお願いします。」</p>
+</div>
+<p>管理者の側では、Google管理コンソールの次の場所で設定を確認できます。</p>
+<ul>
+<li><strong>Geminiアプリ：</strong>[生成 AI] → [Gemini アプリ] の [サービスのステータス] でオン・オフを、[ユーザー アクセス] で対象のユーザーを確認します。操作にはGeminiの「設定」の管理者権限が必要です（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。</li>
+<li><strong>Gmail・ドキュメントなどの中のGemini：</strong>[生成 AI] → [Gemini for Workspace] の [機能へのアクセス] で、サービスごとのオン・オフを確認します（対応しているエディションのみ）（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/manage-access-to-gemini-features-in-workspace-services?hl=ja" target="_blank" rel="noopener">Workspace サービスでの Gemini 機能へのアクセスを管理する｜Google Workspace Help</a>）。</li>
+<li><strong>Workspaceデータへのアクセス：</strong>Geminiがドライブやメールのデータを使えるかどうかも、管理者が制限できます（出典：<a href="https://support.google.com/a/users/answer/17010577?hl=ja" target="_blank" rel="noopener">Gemini による Workspace データへのアクセスのコントロール｜Google Workspace ラーニング センター</a>）。</li>
+</ul>
+<p>社内で誰が管理者か分からない場合は、まず情報システムの担当者や、Google Workspaceの契約を担当している部署に確認してください。ヘルプでも、アクセス権があるはずなのに使えない場合は管理者に問い合わせるよう案内されています（出典：<a href="https://support.google.com/a/users/answer/17010577?hl=ja" target="_blank" rel="noopener">Gemini による Workspace データへのアクセスのコントロール｜Google Workspace ラーニング センター</a>）。</p>
+
+<h2 id="personal">個人のアカウントで代用する前に確認すること</h2>
+<p>会社のアカウントで使えないと、個人のGoogleアカウントで代わりに使いたくなります。しかし、データの扱いが大きく違う点に注意が必要です。</p>
+<p>管理者向けのヘルプでは、対象のWorkspaceエディションでGeminiアプリを使う場合、ユーザーのコンテンツは人間によってレビューされず、許可なくドメインの外で生成AIモデルのトレーニングに使われることもないと説明されています。一方、対象のエディションを持たないユーザーが使う場合はGoogle利用規約とGeminiアプリのプライバシーに関するお知らせが適用され、チャットが人間のレビュアーによって確認されたり、Googleのサービスや機械学習技術の改善に使われたりする場合があるとされています（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。</p>
+<p>取引先の情報や社内の資料を個人のアカウントに入れると、社内のルールに反するおそれがあります。管理者があえてGeminiをオフにしている会社では、データの扱いやルールが整うまで止めている場合もあるため、代用する前に必ず確認してください。生成AIで情報が外に出る経路の全体像は、<a href="https://lnx.co.jp/column/ai-katsuyo/ai-data-security-settings/">生成AIの情報漏洩リスクはどこにある？シャドーAI・学習利用設定・取引先との合意</a>で整理しています。</p>
+
+<h2 id="still">それでも解決しないときの判断の目安</h2>
+<ul>
+<li><strong>管理者が設定をオンにして24時間たっても使えない：</strong>ログアウトとログインをやり直しても変わらない場合は、管理者からGoogle Workspaceのサポートに問い合わせてもらう段階です。</li>
+<li><strong>使えるが、すぐに回数の上限に達する：</strong>Geminiアプリには使用量の上限があり、実行できる回数はプロンプトの長さやファイルの数などで変わり、時間がたつと回復すると説明されています（出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=ja" target="_blank" rel="noopener">Gemini アプリをオンまたはオフにする｜Google Workspace Help</a>）。業務で足りない場合は、エディションの見直しを費用と効果で判断します。</li>
+<li><strong>会社としてGeminiを使う方針が決まっていない：</strong>設定より先に、何の業務に使うか、何を入れてはいけないかを決める必要があります。進め方は<a href="https://lnx.co.jp/column/ai-katsuyo/ai-usage-policy-guideline/">生成AIの社内利用ルールの作り方｜6章構成</a>で解説しています。</li>
+<li><strong>使えるようになったのに、社内で使われない：</strong>設定の問題ではなく、使い方や業務への組み込み方の問題です。<a href="https://lnx.co.jp/column/ai-katsuyo/ai-adoption-not-used-in-company/">生成AIが社内で使われない原因と定着させる手順</a>も参考にしてください。</li>
+</ul>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>「会社のアカウントでGeminiが使えない」という相談の多くは、Geminiの不具合ではなく、<strong>会社として使うかどうかが決まっていない</strong>ことから起きています。管理者は情報の扱いが心配で止めている、社員は使い方が分からないまま個人のアカウントで試している。このすれ違いが、いちばん危ない状態です。</p>
+<p>当社は、設定をオンにする前に、使ってよい業務と入れてはいけない情報を決め、それに合わせて部署ごとに使える範囲を設定する進め方をおすすめしています。Google Workspaceは部署やグループ単位でGeminiの利用を分けられるため、まず一部の部署から始めて、使い方とルールを固めてから広げることもできます。</p>
+<p>LnXは、中小企業の生成AIの導入と、社内で安心して使うためのルールづくりを支援しています。「Geminiを使いたいが、どこから決めればいいか分からない」という段階からご相談いただけます。</p>
+<p>※Google WorkspaceやGeminiの機能・エディション・管理画面の名称は更新されます。設定を変える前に、最新の公式ヘルプも確認してください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">AI活用のご相談</p>
+<div class="article-cta__title">社内でGeminiを安心して使える設定と、使い方のルールを一緒に整えます</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/contact.html?type=ai">AI活用について相談する</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>個人のアカウントでは使えるのに、会社のアカウントだけ使えません。</summary><div class="article-faq__body"><p>仕事用のアカウントでGeminiを使うには、管理者がGeminiへのアクセスを有効にしていることと、利用者が18歳以上であることが必要です。個人のアカウントとは条件が違うため、会社の管理者に設定を確認してもらってください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>管理者にオンにしてもらったのに、まだ使えません。</summary><div class="article-faq__body"><p>管理者向けのヘルプでは、設定の反映に最長で24時間ほどかかることがあると説明されています。時間をおいてから、ログアウトとログインをやり直して試してください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Gmailの中でだけGeminiが出てきません。</summary><div class="article-faq__body"><p>Gmailやドキュメントなどの中のGeminiは、Geminiアプリとは別に、サービスごとにオン・オフが管理されています。また、スマート機能とカスタマイズが有効になっている必要があります。自分のスマート機能の設定を確認し、それでも出ない場合は管理者に相談してください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Geminiが社内のファイルの内容を答えてくれません。</summary><div class="article-faq__body"><p>Geminiが使えるのは、自分が開ける範囲のデータだけです。ファイルのオーナーがダウンロード・コピー・印刷を許可していない場合は、共有されていてもGeminiはそのファイルにアクセスできません。管理者がGeminiによるデータの利用を制限している場合もあります。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>スマホのGeminiアプリだけ使えません。</summary><div class="article-faq__body"><p>Androidの仕事用プロファイルでは、モバイルアプリを開くとブラウザのgemini.google.comに転送されます。Businessエディションでモバイルアプリを使うには、ビジネス用のメールアドレスでの登録か、ドメインの所有権の証明が必要です。管理者がデバイスの管理設定でアプリを止めている場合もあります。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/ai-katsuyo/ai-data-security-settings/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ 生成AIの情報漏洩リスクはどこにある？シャドーAI・学習利用設定・取引先との合意</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/ai-katsuyo/ai-usage-policy-guideline/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ 生成AIの社内利用ルールの作り方｜6章構成</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/ai-katsuyo/ai-adoption-not-used-in-company/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ 生成AIが社内で使われない原因と定着させる手順</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#pattern">まず「どこで使えないか」を3つに分ける</a></li><li><a href="#cause">会社のアカウントで使えない主な原因6つ</a></li><li><a href="#steps">社員の立場で自分で確かめる手順</a></li><li><a href="#admin">管理者に伝えることと、管理者が見る場所</a></li><li><a href="#personal">個人のアカウントで代用する前に確認すること</a></li><li><a href="#still">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
