@@ -3,7 +3,8 @@
 このファイルはスケジュールタスク `corp-site-daily-article` の作業記録です。
 **サイトのコンテンツではありません。**デプロイ対象から外して問題ありません（.gitignore推奨）。
 
-- 最終更新：2026-12-08（SEO・SNS各1本追加）
+- 最終更新：2026-12-09（計測・AI活用各1本追加）
+- （旧）最終更新：2026-12-08（SEO・SNS各1本追加）
 - （旧）最終更新：2026-12-07（計測・AI活用各1本追加）
 - （旧）最終更新：2026-12-04（SEO・SNS各1本追加）
 - （旧）最終更新：2026-12-03（LP改善・AI活用各1本追加）
@@ -336,6 +337,8 @@ URL: https://docs.google.com/spreadsheets/d/1YPnb1N7CUmTAVhDuK-HosQ4Incg72eFLPNZ
 | 2026-12-07 | 採用広告 面談単価（着座単価・人材紹介／イベント出展との比較） | 週次SEO/AIOレポート（12/7）で、サイトの実需が4件連続で採用・学生集客の広告相談だったため代表承認のうえ追加。既存のrecruitment-instagram-ads（費用の目安と始め方）・recruit-hr-ads（求職者集客の設計）と重ならないよう、面談単価での比較・ファネル逆算・受け皿・自社運用のつまずきに絞った | 一次情報：tl;dv議事録（10/17・10/24・10/31・11/17・11/19・11/30・12/2の採用・学生集客の商談と定例。社名は伏せて実績と試算を区別）、事例 /cases/jinzai-meta-ads/、Meta for Developers「Advantage+ Audience」 | column/advertising/recruitment-ads-interview-cost/ |
 | 2026-12-08 | ページにリダイレクトがあります（Search Console 対処・放置してよいか） | Search Console（28日、1000行）でSEOの3語以上の未カバークエリは見当たらず（ai検索 企業情報 整備等は既存記事の範囲）。インデックス系ステータス（ソフト404・代替ページ・異なる正規ページ）は既存記事があるが、「ページにリダイレクトがあります」はgrepで既存記事に0件。検索結果に実在（Wixヘルプ・aioseo・fyve・seocrawl） | Google公式（301-redirects・ヘルプ7440203）・Wixヘルプ・aioseo（WPプラグイン文書）・fyve（2026-11、放置/修正の判断あり）・seocrawl（リダイレクトエラー中心・ツール宣伝多め）。勝てる切り口：載っているURLの形で判断する早見表＋サイトマップ・内部リンク照合の手順＋関連ステータスとの見分け表 | column/seo/page-with-redirect-search-console/ |
 | 2026-12-08 | インスタ 投稿数 合わない | Search Console（28日）で「インスタ 投稿数 合わない」表示17・平均6.4位、正面から答える既存記事なし | 上位はアプリ解説（appllio）・Samsungコミュニティ・napoleoncat等で、投稿数のずれに正面から答えるページなし。公式ヘルプにも投稿数の定義の記載なし。勝てる切り口：リールタブのみ・アーカイブ・最近削除済み・コラボ・試験的リール・違反削除の6原因と確認順＋企業向けの数え方と投稿台帳 | column/sns-marketing/instagram-post-count-mismatch/ |
+| 2026-12-09 | GA4 反映 遅い（数値が後から変わる・昨日の数値が出ない） | Search Console（28日、1000行）で「ga4 反映 遅い」表示4・平均24.2位、正面から答える既存記事なし（ga4-cv-not-trackingで一部触れるのみ）。計測系の未カバーは他に「ga4 キャンペーン 表示されない」6・「ga4 レポート 自動化」16（後者はlooker-studio-report-automationで既存） | 上位は公式ヘルプ（11198161・12233314、英語版が上位）・Web担当者Forumの計測されないQ&A（2024）・英語の解説（Fathom・Rank Math）。日本語で「速報値と確定値」「報告の締め方」「広告管理画面との比較」まで答える記事が無い | column/analytics/ga4-data-delay-numbers-change/ |
+| 2026-12-09 | ChatGPT PDF 読み込めない | Search Console該当なし。「ChatGPT PDF 読み込めない 原因」は検索結果に実在し、OpenAIコミュニティにも同種の相談（chatgpt-cannot-read-attached-pdf等）が多数。既存AI活用記事にPDF読み込みの記事なし | 上位はjapan-ai（2026-11-27更新のアップロード総合記事）・マネーフォワード・UPDF/Wondershare（PDFツール会社）・OpenAIコミュニティ。「エラーが出ないのに読み違える」症状の切り分けと、読めているかの確認手順が手薄 | column/ai-katsuyo/chatgpt-pdf-not-reading/ |
 
 **メモ（2026-11-13）**：前回(11-12)の送客先はaio-lp/marke-comon-lpだったため、今回は前回未使用のad-lp（advertising）とcontact.html（sns-marketing）を使用。ad-lp（スタート33,000円〜・通常10万円〜/出稿50万以上は20%・簡易LP10万円〜・最低6か月）とcontact.htmlは10/21更新のまま変更なし。column合計312本（seo58＋クロス掲載1／ai-katsuyo41／advertising66／web-marketing60／lp-improvement27／sns-marketing32／analytics28）、sitemapのcolumn記事URLは312件。titleは全角換算で31.0／29.5。Search Consoleは読めた（Chrome接続、738行。今回のKWに直接のクエリはなし）。自社実績は両記事とも該当なし（画像マスタ05は読込済み。work19は「LTV最適化」で無効クリックの文脈と異なるため不使用）。FVスクショ対象記事なし。出典：Google 広告 ヘルプ（42995・11182074・16826168）、YouTube ヘルプ（12942217・2991785）、Impress Watch（2133635）。**気づき**：YouTubeは2026-08-24から全形式で再生開始時点を視聴回数として数える方式に変更（公式ヘルプ）。既存のshort-video-platform-strategyなどで旧カウント前提の記述があれば週次リライト候補。次回はaio-lp・marke-comon-lp・contact.html?type=ai優先。
 
@@ -374,6 +377,8 @@ URL: https://docs.google.com/spreadsheets/d/1YPnb1N7CUmTAVhDuK-HosQ4Incg72eFLPNZ
 
 
 **メモ（2026-12-08）**：前回(12-07)の送客先はad-lp（analytics、同日の手動追加もad-lp）/contact.html?type=aiだったため、今回は前回未使用のaio-lp（seo）とcontact.html?type=sns（sns-marketing）を使用（SNSは未使用の送客先の中で本数が少ないカテゴリ）。ad-lp（11/14更新）・aio-lp・marke-comon-lp・contact.html（11/13更新）は更新日時が前回確認時と同じで記述変更なし（aio-lp：初期30万円＋月15/25/40万円・税別・最低6か月・無料AIO診断、robotsメタなし。contact.htmlのtype=snsあり）。column合計355本（seo66＋クロス掲載1／ai-katsuyo47／advertising76／web-marketing64／lp-improvement31／sns-marketing39／analytics32）、sitemapのcolumn記事URLは355件。titleは全角換算で30.0／27.0。Search Consoleは読めた（Chrome接続、1000行）。自社実績は両記事とも該当なし（画像マスタ05はDrive CSVで読込済み。work22/28はSEO/AIOの成果でリダイレクトの文脈と異なる、work1等のInstagram実績はフォロワー・リーチの成果で投稿数のずれと異なるため不使用）。FVスクショ対象記事なし。出典：Search Console ヘルプ（7440203）、Google検索セントラル（リダイレクトと Google 検索／rel="canonical" などを利用して正規ページを指定する方法）、About Instagram（2017-06-13 Archive on Profile／2021-02-03 Recently Deleted）、TechCrunch（2025-06-12 グリッド並べ替え）、Lindsey Gamble（リールの表示先）、Planoly Help Center（trial reels）。**注意**：Instagramのプロフィール投稿数の数え方は公式ヘルプに定義が無く（2026-12-08当社確認）、記事でも断定していない。help.instagram.comは本文を取得できなかったため出典に使っていない。**気づき**：Search Consoleで「インスタ 一時停止 フォロワー 減る」表示9・「youtube 表示数 減った」表示9は未カバー（次回SNS候補）。「ga4 レポート 自動化」表示16・「looker studio 広告 連携」表示7も未カバー（計測・広告候補）。AIへの指示文のような長いクエリ（「context: location: japan …」）は引き続き除外して扱った。次回はad-lp・marke-comon-lp・contact.html?type=ai優先。
+
+**メモ（2026-12-09）**：前回(12-08)の送客先はaio-lp（seo）/contact.html?type=snsだったため、今回は前回未使用のad-lp（analytics）とcontact.html?type=ai（ai-katsuyo）を使用（本数の少ない計測カテゴリを優先）。ad-lp（11/14更新）・aio-lp・marke-comon-lp・contact.html（11/13更新）は更新日時が前回確認時と同じで記述変更なし（ad-lp：スタート33,000円〜・通常20%／50万円未満は月10万円・簡易LP10万円〜・計測環境の構築あり・最低6か月、robotsメタなし）。column合計357本（seo66＋クロス掲載1／ai-katsuyo48／advertising76／web-marketing64／lp-improvement31／sns-marketing39／analytics33）、sitemapのcolumn記事URLは357件。titleは全角換算で29.5／29.0。Search Consoleは読めた（Chrome接続、1000行）。自社実績は両記事とも該当なし（画像マスタ05はDrive CSVで読込済み。計測の反映遅延・PDF読み込みに合う事例なし）。FVスクショ対象記事なし。出典：アナリティクス ヘルプ（11198161 データの更新頻度／12233314 データの更新速度とSLAの制約／9383630 データのしきい値）、OpenAI Help Center（8555545 ChatGPTへのファイルと音声のアップロード。WebFetch不可のためChromeで本文確認）。**注意**：パスワード保護PDF・長いPDFで前半に偏る点は公式記述が無く「当社の実務」として書いた。**気づき**：Search Consoleで「電話 コンバージョン 計測」表示59・平均32.3位、「ga4 コンバージョン 計測されない」表示37・2.7位でクリック0（既存記事のtitle・説明の見直し候補、週次タスク向け）。「マーケティング コンサル 費用」表示53・23.3位。次回はmarke-comon-lp・aio-lp・contact.html?type=sns優先。
 
 ## 記事フォーマットの決定事項（2026-09-21にユーザーと合意）
 
