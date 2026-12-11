@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8"/>
+<title>Bingにインデックスされない原因と対処 | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/seo/bing-not-indexed-fix/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Bingにインデックスされない原因と対処 | LnX合同会社"/>
+<meta property="og:description" content="Googleには出るのにBingに出ない・インデックスされない原因と対処。site:検索での切り分け、robots.txtやCDNでのBingbotのブロック、noindex・noarchive、Bing Webmaster Toolsへの登録とサイトマップ・IndexNowの使い方、CopilotやChatGPTの検索との関係を解説します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/seo/bing-not-indexed-fix/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Bingにインデックスされない原因と対処 | LnX合同会社"/>
+<meta name="twitter:description" content="Googleには出るのにBingに出ない・インデックスされない原因と対処。site:検索での切り分け、robots.txtやCDNでのBingbotのブロック、noindex・noarchive、Bing Webmaster Toolsへの登録とサイトマップ・IndexNowの使い方、CopilotやChatGPTの検索との関係を解説します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="Googleには出るのにBingに出ない・インデックスされない原因と対処。site:検索での切り分け、robots.txtやCDNでのBingbotのブロック、noindex・noarchive、Bing Webmaster Toolsへの登録とサイトマップ・IndexNowの使い方、CopilotやChatGPTの検索との関係を解説します。" name="description"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bingにインデックスされない原因と対処",
+  "description": "Googleには出るのにBingに出ない・インデックスされない原因と対処。site:検索での切り分け、robots.txtやCDNでのBingbotのブロック、noindex・noarchive、Bing Webmaster Toolsへの登録とサイトマップ・IndexNowの使い方、CopilotやChatGPTの検索との関係を解説します。",
+  "url": "https://lnx.co.jp/column/seo/bing-not-indexed-fix/",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/seo/bing-not-indexed-fix/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SEO/AIO",
+      "item": "https://lnx.co.jp/column/seo/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Bingにインデックスされない原因と対処",
+      "item": "https://lnx.co.jp/column/seo/bing-not-indexed-fix/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Googleには出るのにBingに出ないのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GoogleとBingはそれぞれ別にクロールとインデックス登録を行っているためです。Bing Webmaster Toolsに未登録でサイトマップを送っていない、robots.txtやサーバー・CDNの設定でBingbotを止めている、といった理由でBingにだけ登録されていないことがあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bingに出ないと、ChatGPTやCopilotにも影響しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bingの公式ガイドラインは、Bing検索に加えてCopilotやグラウンディングAPIの結果に表示されるまでを対象にしています。OpenAIもChatGPTの検索でBingなどの第三者の検索プロバイダーに検索クエリを共有することがあると説明しているため、Bingに登録されていないことはAI検索で見つけてもらう入口を1つ失っている状態といえます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bing Webmaster Toolsの登録は難しいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Search Consoleで所有権を確認済みのサイトなら、Search Consoleから読み込む機能を使うと、所有権の確認をやり直さずに登録でき、サイトマップも引き継げます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "IndexNowは導入したほうがよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "更新の多いサイトでは導入をおすすめします。IndexNowはページの追加・更新・削除を検索エンジンに知らせる仕組みで、Bingのガイドラインでもコンテンツを変更したときはIndexNowで知らせるよう書かれています。CMSによってはプラグインや標準機能で対応できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "設定を直してからどれくらいで反映されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "サイトの状態によって異なり、公式に決まった期間はありません。当社の実務では、設定を直してサイトマップを送ってから2〜4週間ほど様子を見て、それでも0件のままならBing Webmaster Toolsのサポートへの問い合わせを検討します。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/seo/">SEO/AIO</a>
+<span class="sep">/</span>
+<span class="cur">Bingにインデックスされない原因と対処</span>
+</nav>
+<p class="article-hero__kicker"><span></span>SEO/AIO</p>
+<h1 class="article-hero__title">Bingにインデックスされない<br/>原因と対処</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-11">2026年12月11日</time>
+<span class="article-hero__tag">SEO/AIO</span><span class="article-hero__tag">Bing</span><span class="article-hero__tag">インデックス</span>
+</div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>Googleには出るのにBingに出ないとき、まず何を確かめるか</li><li>Bingにインデックスされない主な原因と、自分で確かめる手順</li><li>Bing Webmaster Tools・サイトマップ・IndexNowを使った直し方</li><li>Bingの登録状況が、CopilotやChatGPTの検索に関わる理由</li>
+</ul>
+</div>
+<p>Googleでは社名やサービス名で検索すると自社サイトが出るのに、Bingで調べると出てこない。あるいは、トップページしか出ない。普段Bingを使わない担当者ほど気づきにくい状態ですが、BingはMicrosoftのCopilotなどの土台でもあり、放置すると見つけてもらえる場所が静かに減っていきます。この記事では、原因の切り分け方と直し方を順番に整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>Bingに出ない原因の多くは、<strong>Bingにサイトを知らせていない（Bing Webmaster Tools未登録・サイトマップ未送信）</strong>か、<strong>robots.txtやサーバー・CDNの設定でBingbotを止めている</strong>かのどちらかです。まず<strong>Bingで「site:自社ドメイン」を検索</strong>し、0件か一部だけかを確かめます。次に、Google Search Consoleから<strong>Bing Webmaster Toolsへサイトを読み込み</strong>、サイトマップを送ってURL検査で個別のURLを確かめます。更新を早く伝えたい場合はIndexNowを使います。設定に問題がなくても出ない場合は、Bing側の評価の問題として、サイト全体の中身とリンクを見直す段階です。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#why">Bingにインデックスされないと何が困るのか</a></li><li><a href="#check-scope">まず確かめる：0件か、一部だけか</a></li><li><a href="#causes">Bingにインデックスされない主な原因</a></li><li><a href="#check">自分で確かめる手順</a></li><li><a href="#fix">直し方：Bing Webmaster Tools・サイトマップ・IndexNow</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="why">Bingにインデックスされないと何が困るのか</h2>
+<p>日本の検索はGoogleが中心なので、「Bingに出なくても大きな問題はない」と考える方も多いはずです。ただ、ここ数年でBingの位置づけは変わりました。</p>
+<p>Bingの公式ガイドラインは、冒頭で、Bingがどのようにコンテンツを見つけ、クロールし、インデックスに登録し、評価し、Bingの検索・Copilot・グラウンディングAPI（AIが回答の根拠を取りに行く仕組み）の結果に表示するかを説明するものだ、と位置づけています。また、ガイドラインに沿わない場合は、Bing検索での露出の低下や、グラウンディングの対象から外れること、Bingのインデックスからの除外につながる可能性があるとしています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。</p>
+<p>ChatGPTの検索機能についても、OpenAIは、検索クエリを（利用者と結び付かない形で）Bingなどの第三者の検索プロバイダーと共有することがあると説明しています（出典：<a href="https://help.openai.com/en/articles/9237897-chatgpt-search" target="_blank" rel="noopener">ChatGPT search｜OpenAI Help Center</a>）。ChatGPTの検索がすべてBingだけで動いているわけではありませんが、<strong>Bingに登録されていないことは、AI検索で見つけてもらう入口を1つ失っている状態</strong>だと考えておくのが安全です。</p>
+<div class="highlight-card">
+<p><strong>押さえておくこと：</strong>Googleでの順位が良くても、Bingのインデックスは別物です。Googleに登録されているからBingにも登録されている、とは限りません。</p>
+</div>
+
+<h2 id="check-scope">まず確かめる：0件か、一部だけか</h2>
+<p>最初に、Bingで「site:example.co.jp」のように自社ドメインを指定して検索します。結果は大きく3つに分かれ、それぞれで疑う原因が変わります。</p>
+<table class="compare-table">
+<thead><tr><th>Bingでの状態</th><th>疑う原因</th><th>最初にやること</th></tr></thead>
+<tbody>
+<tr><td>0件（社名で検索しても出ない）</td><td>Bingbotをブロックしている／Bingがサイトを見つけていない／サイト全体が除外されている</td><td>robots.txtとサーバー・CDNの設定を確認し、Bing Webmaster Toolsに登録する</td></tr>
+<tr><td>トップページなど数ページだけ</td><td>内部リンクやサイトマップでページが見つけにくい／中身が薄い・似たページが多いと判断されている</td><td>サイトマップを送り、主要ページをURL検査で確かめる</td></tr>
+<tr><td>出るが情報が古い（旧タイトル・削除済みページ）</td><td>更新がBingに伝わっていない</td><td>サイトマップのlastmodを正しく更新し、IndexNowで変更を知らせる</td></tr>
+</tbody>
+</table>
+<p>なお、「site:」検索の件数はおおよその目安です。正確な状況はBing Webmaster Toolsで確かめます。</p>
+
+<h2 id="causes">Bingにインデックスされない主な原因</h2>
+<h3>1. robots.txtやサーバー・CDNでBingbotを止めている</h3>
+<p>もっとも影響が大きいのがこれです。Bingのガイドラインは、避けるべきこととして、重要なURLを不必要にブロックすることや、robots.txtでBingbotをブロックすることを挙げています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。robots.txtに「User-agent: bingbot」で始まる拒否の記述が残っていないか、全クローラー向けの「Disallow: /」が無いかを確認します。</p>
+<p>当社が実務でよく見るのは、robots.txtではなく、<strong>サーバーのセキュリティ設定やCDNのボット対策でBingbotが弾かれている</strong>ケースです。海外からの不正アクセス対策として「国外のアクセスを遮断」「見慣れないボットを遮断」といった設定を入れた結果、Bingbotまで止まっていることがあります（当社が実務で見ている傾向です）。</p>
+<h3>2. noindexやnoarchiveなどの指定</h3>
+<p>Bingのガイドラインは、robots.txtはクロールの可否を決めるもので、インデックスの可否を決めるものではないとし、BingやCopilotに出したくないURLにはNOINDEXを使うよう説明しています。さらに、NOARCHIVEはCopilotの回答やグラウンディングの結果にコンテンツが使われるのを防ぎ、NOCACHEはCopilotが使える情報をURL・タイトル・スニペットに限ると書かれています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。制作時に入れたnoindexが残っている、プラグインの設定で全ページにnoarchiveが付いている、といった状態が無いかを確かめます。</p>
+<h3>3. Bingにサイトを知らせていない</h3>
+<p>Bingのガイドラインは、URLを見つけてもらう手段として、IndexNowによるURL送信、XMLサイトマップ、クロールできる内部リンク、関連するサイトからの外部リンクを挙げています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。外部からのリンクが少ない新しいサイトや中小企業のサイトは、Search Consoleでサイトマップを送っていても、Bing側には何も伝えていないことがよくあります。</p>
+<h3>4. 中身が読み取れない・似たページが多い</h3>
+<p>ガイドラインには、表示に必要な内容をブラウザ側のJavaScriptだけで描いていると、確実に描画できないコンテンツはインデックスされない可能性があること、同じ内容を複数のURLで出すと、どのURLを選ぶかの確信が下がることも書かれています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。パラメータ付きURLが大量にある、タグページや絞り込みページが本文の薄いまま量産されている場合は、肝心のページまでクロールが回らないことがあります。</p>
+<h3>5. 新しいサイトで、まだ評価が足りない</h3>
+<p>設定に問題が無くても、公開して間もないサイトや、外部からのリンクがほとんど無いサイトは、Bingに選ばれるまで時間がかかります。ガイドラインでも、クロールの量はサイトの健全性や効率、価値に応じて割り当てられると説明されています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。</p>
+
+<h2 id="check">自分で確かめる手順</h2>
+<ol>
+<li><strong>Bingで「site:自社ドメイン」を検索する：</strong>0件か、一部だけか、古い情報が出ているかを控えます。</li>
+<li><strong>robots.txtを開く：</strong>ブラウザで「https://自社ドメイン/robots.txt」を開き、bingbot向けや全クローラー向けの拒否が無いかを見ます。</li>
+<li><strong>主要ページのHTMLを確かめる：</strong>ページのソースで「noindex」「noarchive」「nocache」を検索します。CMSのSEOプラグインの全体設定も確認します。</li>
+<li><strong>サーバー・CDNの設定を確かめる：</strong>WAF、国外アクセスの遮断、ボット対策の機能が有効なら、検索エンジンのクローラーを許可する設定になっているかを制作会社やサーバー会社に確認します。</li>
+<li><strong>Bing Webmaster Toolsで状況を見る：</strong>登録後、URL検査で主要ページがインデックスされているか、クロールできているかを確かめます。サイトマップの送信結果やエラーも確認します。</li>
+</ol>
+<div class="checklist">
+<p class="checklist__title">確認のチェックリスト</p>
+<ul>
+<li>robots.txtにbingbotや全クローラー向けの「Disallow: /」が残っていない</li>
+<li>主要ページにnoindex・noarchive・nocacheが付いていない</li>
+<li>WAFやCDNのボット対策で、検索エンジンのクローラーを止めていない</li>
+<li>Bing Webmaster Toolsにサイトを登録し、サイトマップを送っている</li>
+<li>サイトマップには、実在する正規のURLだけが載っている</li>
+<li>主要な本文がHTMLとして読み取れる（JavaScriptだけで描いていない）</li>
+</ul>
+</div>
+
+<h2 id="fix">直し方：Bing Webmaster Tools・サイトマップ・IndexNow</h2>
+<h3>Search Consoleから読み込んで登録する</h3>
+<p>Bing Webmaster Toolsは、Google Search Consoleで所有権を確認済みのサイトを読み込む機能があり、確認済みのサイトとサイトマップを、所有権の確認をやり直さずにつなげられます（出典：<a href="https://blogs.bing.com/webmaster/september-2019/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools" target="_blank" rel="noopener">Easily Verify Your Site in Bing Webmaster Tools by Importing from Google Search Console｜Bing Webmaster Blog</a>）。Search Consoleを使っている会社なら、これがいちばん手早い方法です。</p>
+<h3>サイトマップを「正しい中身」にして送る</h3>
+<p>Bingのガイドラインは、サイトマップには正規のURLだけを載せる、削除や転送をしたURLはすぐに外す、更新日（lastmod）などの鮮度の情報を入れる、としています。あわせて、サイトマップは表示を保証するものではないとも書かれています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。送ること自体より、中身が今のサイトと一致していることが大切です。</p>
+<h3>IndexNowで更新を知らせる</h3>
+<p>IndexNowは、ページの追加・更新・削除を検索エンジンに知らせる仕組みです。Bingは、すでにIndexNowで最新のURLを送れているかどうかを、Bing Webmaster Toolsで確認できると案内しています（出典：<a href="https://www.bing.com/indexnow/getstarted" target="_blank" rel="noopener">How to add IndexNow to your website｜Bing Webmaster Tools</a>）。CMSによってはプラグインや標準機能で対応できるため、更新の多いサイトほど導入の効果が大きくなります。ガイドラインでも、コンテンツを追加・更新・削除したときはIndexNowで知らせるよう書かれています（出典：<a href="https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a" target="_blank" rel="noopener">Bing Webmaster Guidelines｜Bing Webmaster Tools</a>）。</p>
+<h3>止めている設定を外し、中身を整える</h3>
+<p>robots.txtやWAFでBingbotを止めていた場合は、設定を外したあとにサイトマップを送り直します。似たページが大量にある場合は、正規のURLを決めてcanonicalやリダイレクトでまとめ、本文の薄いページは統合するか、noindexにします。AI検索向けにOpenAIのクローラーの扱いも見直す場合は、OpenAIが、OAI-SearchBotを拒否したサイトはChatGPTの検索の回答に表示されないと説明している点も押さえておきます（出典：<a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">Overview of OpenAI Crawlers｜OpenAI</a>）。</p>
+<div class="highlight-card highlight-card--warning">
+<p><strong>やってはいけないこと：</strong>Bingに出したい一心で、同じURLを何度も送信したり、中身の薄いページを大量に作ってサイトマップに載せたりするのは逆効果です。ガイドラインも、価値の低いURLや重複が多いと、重要なページの登録や発見が遅れると説明しています。</p>
+</div>
+
+<h2 id="judge">それでも解決しないときの判断の目安</h2>
+<ul>
+<li><strong>Bing Webmaster ToolsのURL検査でエラーが出る：</strong>表示されたエラーの内容が答えです。ブロック・リダイレクト・サーバーエラーなら、サーバーや制作会社と一緒に直します。</li>
+<li><strong>設定に問題が無く、2〜4週間たっても0件のまま：</strong>当社の実務では、このあたりが様子見をやめる目安です（当社が実務で見ている目安です）。Bing Webmaster Toolsのヘルプ・サポートから問い合わせることを検討します。</li>
+<li><strong>トップページは出るが、記事やサービスページが出ない：</strong>内部リンクとサイトマップの見直しに加えて、ページの中身が検索者の疑問に答え切れているかを見直す段階です。</li>
+<li><strong>Googleでも登録が減っている：</strong>Bing固有の問題ではありません。サイト全体の技術的な問題やコンテンツの質を先に疑います。</li>
+</ul>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>中小企業のサイトを調べると、Google Search Consoleは設定済みなのに、Bing Webmaster Toolsは未登録というケースが大半です。以前はそれで困ることは少なかったのですが、CopilotやChatGPTの検索のように、AIが検索結果をもとに答える使い方が広がった今は、<strong>Bingのインデックスに正しく載っていることが、AI検索で見つけてもらう前提の1つ</strong>になっています。</p>
+<p>やること自体は難しくありません。Search Consoleからの読み込み、サイトマップの送信、IndexNowの設定、クローラーを止めていないかの確認。この4つで、多くのサイトは土台が整います。そのうえで、検索者の疑問に正面から答えるページを積み上げていくことが、Google・Bing・生成AIのどこで探されても見つけてもらうための近道です。</p>
+<p>自社メディアでも、検索と生成AIの両方を前提にした記事づくりと技術面の整備を続けた結果、生成AI側の指標が伸びました。</p>
+<figure class="result-figure">
+<img alt="生成AIインプレッションの推移グラフと、AIOスコア91点の項目別内訳を示した画面" loading="lazy" decoding="async" src="../../../assets/img/work28.webp" width="1600" height="1000"/>
+<figcaption><strong>生成AIインプレッション約7倍／AIOスコア91点（100点満点・Bランク）</strong>（LnX自社オウンドメディアでの実測）。スコアは外部提供のAIO評価ツールによるものです。<span class="result-figure__source">出典：LnX合同会社 支援実績（<a href="https://lnx.co.jp/cases/seo-aio-owned-media/">事例詳細はこちら</a>）</span></figcaption>
+</figure>
+<p>この数字は自社メディアでの結果で、他のサイトで同じ結果を保証するものではありません。LnXは、SEO・AIO対策とオウンドメディアの運用代行で、記事の企画・入稿に加えて、Search ConsoleとBing Webmaster Toolsでのインデックス状況の確認まで含めて支援しています。</p>
+<p>※Bing Webmaster Toolsの画面や機能、各社の仕様は更新されることがあります。作業の前に、最新の公式情報も確認してください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">SEO・AIO対策／オウンドメディア運用代行</p>
+<div class="article-cta__title">Googleにも、BingやAI検索にも見つけてもらえるサイトづくりを支援します</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/aio-lp/">SEO・AIO対策の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Googleには出るのにBingに出ないのはなぜですか？</summary><div class="article-faq__body"><p>GoogleとBingはそれぞれ別にクロールとインデックス登録を行っているためです。Bing Webmaster Toolsに未登録でサイトマップを送っていない、robots.txtやサーバー・CDNの設定でBingbotを止めている、といった理由でBingにだけ登録されていないことがあります。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Bingに出ないと、ChatGPTやCopilotにも影響しますか？</summary><div class="article-faq__body"><p>Bingの公式ガイドラインは、Bing検索に加えてCopilotやグラウンディングAPIの結果に表示されるまでを対象にしています。OpenAIもChatGPTの検索でBingなどの第三者の検索プロバイダーに検索クエリを共有することがあると説明しているため、Bingに登録されていないことはAI検索で見つけてもらう入口を1つ失っている状態といえます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Bing Webmaster Toolsの登録は難しいですか？</summary><div class="article-faq__body"><p>Google Search Consoleで所有権を確認済みのサイトなら、Search Consoleから読み込む機能を使うと、所有権の確認をやり直さずに登録でき、サイトマップも引き継げます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>IndexNowは導入したほうがよいですか？</summary><div class="article-faq__body"><p>更新の多いサイトでは導入をおすすめします。IndexNowはページの追加・更新・削除を検索エンジンに知らせる仕組みで、Bingのガイドラインでもコンテンツを変更したときはIndexNowで知らせるよう書かれています。CMSによってはプラグインや標準機能で対応できます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>設定を直してからどれくらいで反映されますか？</summary><div class="article-faq__body"><p>サイトの状態によって異なり、公式に決まった期間はありません。当社の実務では、設定を直してサイトマップを送ってから2〜4週間ほど様子を見て、それでも0件のままならBing Webmaster Toolsのサポートへの問い合わせを検討します。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/indexing-not-registered-guide/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ インデックス未登録の対処法｜原因の見分け方と手順</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/gptbot-block-robots-txt-guide/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GPTBotは許可か拒否か｜robots.txtの判断と設定</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/check-ai-citation/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ ChatGPTやAI概要で自社の引用を確認する方法</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#why">Bingにインデックスされないと何が困るのか</a></li><li><a href="#check-scope">まず確かめる：0件か、一部だけか</a></li><li><a href="#causes">Bingにインデックスされない主な原因</a></li><li><a href="#check">自分で確かめる手順</a></li><li><a href="#fix">直し方：Bing Webmaster Tools・サイトマップ・IndexNow</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
