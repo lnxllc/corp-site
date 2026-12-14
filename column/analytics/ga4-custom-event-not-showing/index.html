@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+
+<meta charset="utf-8"/>
+<title>GA4でカスタムイベントが表示されない原因と対処 | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/analytics/ga4-custom-event-not-showing/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="GA4でカスタムイベントが表示されない原因と対処 | LnX合同会社"/>
+<meta property="og:description" content="GA4で設定したカスタムイベントがレポートに表示されない、パラメータの値が見られないときの原因と確認手順。DebugView・リアルタイム・イベントレポートのどこで止まっているかの切り分け、イベント名の規則、反映までの時間、データフィルタ、カスタムディメンションの登録漏れと直し方を公式ヘルプに沿って整理します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/analytics/ga4-custom-event-not-showing/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="GA4でカスタムイベントが表示されない原因と対処 | LnX合同会社"/>
+<meta name="twitter:description" content="GA4で設定したカスタムイベントがレポートに表示されない、パラメータの値が見られないときの原因と確認手順。DebugView・リアルタイム・イベントレポートのどこで止まっているかの切り分け、イベント名の規則、反映までの時間、データフィルタ、カスタムディメンションの登録漏れと直し方を公式ヘルプに沿って整理します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="GA4で設定したカスタムイベントがレポートに表示されない、パラメータの値が見られないときの原因と確認手順。DebugView・リアルタイム・イベントレポートのどこで止まっているかの切り分け、イベント名の規則、反映までの時間、データフィルタ、カスタムディメンションの登録漏れと直し方を公式ヘルプに沿って整理します。" name="description"/>
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GA4でカスタムイベントが表示されない原因と対処",
+  "description": "GA4で設定したカスタムイベントがレポートに表示されない、パラメータの値が見られないときの原因と確認手順。DebugView・リアルタイム・イベントレポートのどこで止まっているかの切り分け、イベント名の規則、反映までの時間、データフィルタ、カスタムディメンションの登録漏れと直し方を公式ヘルプに沿って整理します。",
+  "url": "https://lnx.co.jp/column/analytics/ga4-custom-event-not-showing/",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/analytics/ga4-custom-event-not-showing/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "計測・GA4",
+      "item": "https://lnx.co.jp/column/analytics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "GA4でカスタムイベントが表示されない原因と対処",
+      "item": "https://lnx.co.jp/column/analytics/ga4-custom-event-not-showing/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "DebugViewには出るのに、イベントレポートに出ません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "イベントのデータがレポートに表示されるまでには、発生から最大で24時間かかります。翌日以降に期間を広げて確認してください。それでも出ない場合は、デベロッパー トラフィックや内部トラフィックのデータフィルタで除外されていないかを確認します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "イベント名は表示されるのに、パラメータの値が選べません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "イベントと一緒に送ったパラメータは、カスタムディメンションやカスタム指標として登録しないとレポートの項目として使えません。管理画面のカスタム定義にパラメータ名どおりに登録し、24〜48時間待ってから確認してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カスタムディメンションを登録すれば、過去のデータも見られますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "当社の運用では、登録した時点より前に送られたデータには反映されない前提で扱っています。登録した日を記録し、それ以降の期間で分析するようにしてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "イベント名を間違えて設定してしまいました。過去の分も直せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "タグを直しても、管理画面の「イベントを変更」を使っても、過去のデータには適用されません。直した日付を記録し、それ以前と以後を分けて見るようにしてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "社内のパソコンでテストすると、イベントが記録されないことがあります。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "内部トラフィックのフィルタで社内のIPアドレスを除外している場合や、デベロッパー トラフィックのフィルタが働いている場合は、テストの操作がレポートに残らないことがあります。フィルタの設定を確認し、社外の回線の端末でも確かめてください。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/analytics/">計測・GA4</a>
+<span class="sep">/</span>
+<span class="cur">GA4でカスタムイベントが表示されない原因と対処</span>
+</nav>
+<p class="article-hero__kicker"><span></span>計測・GA4</p>
+<h1 class="article-hero__title">GA4でカスタムイベントが<br/>表示されない原因と対処</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-14">2026年12月14日</time>
+<span class="article-hero__tag">GA4</span><span class="article-hero__tag">カスタムイベント</span><span class="article-hero__tag">GTM</span>
+</div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>カスタムイベントが「どこに」出ていないかで原因を切り分ける方法</li><li>イベント名の規則・反映時間・データフィルタなど主な原因6つ</li><li>GTMプレビューからイベントレポートまでの確認手順</li><li>原因別の直し方と、次から防ぐための決めごと</li>
+</ul>
+</div>
+<p>GTMでボタンのクリックやフォームの送信をカスタムイベントとして設定したのに、GA4のイベントレポートを開いても出てこない。イベント名は出ているのに、一緒に送ったはずのボタン名やフォームの種類が選べない。この記事では、GA4でカスタムイベントが表示されないときに考えられる原因と、自分で確かめる順番、直し方をまとめます。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>GA4でカスタムイベントが表示されないときは、まず「DebugView・リアルタイム・イベントレポートのどこで止まっているか」を確かめます。DebugViewにも出ないならタグの発火や測定ID、イベント名のつづりを疑います。リアルタイムには出るのにレポートに出ないなら、最大24時間の反映待ちとデータフィルタを確認します。パラメータの値だけが見られないなら、カスタムディメンションへの登録漏れがほとんどです。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#where">まず確認：どこに出ていないのか</a></li><li><a href="#causes">カスタムイベントが表示されない主な原因</a></li><li><a href="#steps">自分で確かめる手順</a></li><li><a href="#fix">原因別の直し方</a></li><li><a href="#prevent">次から表示されない状態を防ぐ決めごと</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="where">まず確認：どこに出ていないのか</h2>
+<p>「カスタムイベントが表示されない」という相談の中身は、どの画面で見えていないかによって原因がまったく違います。最初に、次のどれに当てはまるかを決めてください。</p>
+<table class="cost-table">
+<tr><th>症状</th><th>考えられる場所</th><th>まず疑うこと</th></tr>
+<tr><td>A. DebugViewにもリアルタイムにも出ない</td><td>サイト側・タグ側</td><td>タグが発火していない、送信先の測定IDが違う、イベント名の誤り</td></tr>
+<tr><td>B. リアルタイムには出るが、イベントレポートに出ない</td><td>GA4の処理・設定側</td><td>反映待ち、データフィルタでの除外、見ている期間や条件</td></tr>
+<tr><td>C. イベント名は出るが、付けたパラメータの値が見られない</td><td>GA4の設定側</td><td>カスタムディメンションへの登録漏れ、登録からの経過時間</td></tr>
+<tr><td>D. イベントは出るが、コンバージョン（キーイベント）の数字に入らない</td><td>GA4・広告の設定側</td><td>キーイベントとしてのマーク漏れ、広告側への取り込み設定</td></tr>
+</table>
+<p>この記事では主にA〜Cを扱います。Dのように、イベントは届いているのにコンバージョンとして数えられない場合は、<a href="https://lnx.co.jp/column/analytics/ga4-cv-not-tracking/">GA4でコンバージョンが計測されない原因と確認手順</a>の流れで確認してください。</p>
+
+<h2 id="causes">カスタムイベントが表示されない主な原因</h2>
+<h3>1. タグが発火していない・別のプロパティに送っている</h3>
+<p>GTMのトリガー条件がページの実際の作りと合っていない（ボタンのクラス名が変わった、フォームが別のドメインで動いている など）、GA4イベントのタグに設定した測定IDが本番とは別のプロパティのもの、GTMのコンテナを公開し忘れている、といった原因です。症状Aのほとんどはここに当てはまります。</p>
+<h3>2. イベント名が規則に合っていない・つづりが違う</h3>
+<p>GA4のイベント名は大文字と小文字が区別され、my_eventとMy_Eventは別のイベントになります。また、先頭は英字で、英数字とアンダースコアだけが使え、スペースは使えません。予約済みのイベント名や接頭辞も使えないと公式ヘルプに書かれています。（出典：<a href="https://support.google.com/analytics/answer/13316687?hl=ja" target="_blank" rel="noopener">[GA4] イベントの命名規則｜アナリティクス ヘルプ</a>）設計書では「form_submit_contact」なのに、タグでは「Form_Submit_Contact」になっている、といった小さな違いで、探しているイベントが見つからないことがよくあります。</p>
+<h3>3. まだレポートに反映されていない</h3>
+<p>公式ヘルプでは、イベントのデータがレポートに表示されるまでに、イベントが発生してから最大で24時間かかるとされています。過去30分の発生を確かめるには、リアルタイムレポートの「イベント名ごとのイベント発生数」を見るよう案内されています。（出典：<a href="https://support.google.com/analytics/answer/12926615?hl=ja" target="_blank" rel="noopener">[GA4] イベント レポート｜アナリティクス ヘルプ</a>）設定した当日にイベントレポートを開いて「出ない」と判断するのは早すぎます。</p>
+<h3>4. データフィルタで除外されている</h3>
+<p>GA4のデータフィルタには、デバッグモードで送られたデベロッパーのアクティビティを除外する「デベロッパー トラフィック」と、指定したIPアドレスからのアクセスを除外する「内部トラフィック」があります。公式ヘルプでは、データフィルタの適用による影響は恒久的で、除外されたデータは後から使えなくなると説明されています。（出典：<a href="https://support.google.com/analytics/answer/10108813?hl=ja" target="_blank" rel="noopener">[GA4] データフィルタ｜アナリティクス ヘルプ</a>）社内のパソコンだけで動作確認をしていると、フィルタの状態によっては、テストのイベントがレポートに残らないことがあります。</p>
+<h3>5. パラメータをカスタムディメンションに登録していない</h3>
+<p>イベントと一緒に送ったパラメータ（押したボタンの名前、フォームの種類など）は、送っただけではレポートの項目として選べません。カスタムディメンション（説明的な値）やカスタム指標（数値）として登録して初めて、レポートで整理・分析できるようになり、登録から24〜48時間後に使えるようになると公式ヘルプにあります。（出典：<a href="https://support.google.com/analytics/answer/14240153?hl=ja" target="_blank" rel="noopener">[GA4] カスタム ディメンションとカスタム指標について｜アナリティクス ヘルプ</a>）症状Cのほとんどはこれが原因です。なお当社の運用では、登録した時点より前に送られたデータには反映されない前提で扱っています。</p>
+<h3>6. 期間・フィルタ・表示件数の条件で隠れている</h3>
+<p>期間が「今日」だけになっている、比較やフィルタの条件が残っている、行数が多いレポートで値が「(other)」にまとめられている、といった理由で見えていないだけのこともあります。期間を広げ、条件を外してから判断します。</p>
+
+<h2 id="steps">自分で確かめる手順</h2>
+<div class="checklist">
+<p class="checklist__title">確認の順番（上から順に）</p>
+<ul>
+<li><strong>手順1：GTMのプレビューでタグの発火を見る。</strong>対象の操作（ボタンを押す、フォームを送る）をして、GA4イベントのタグが「発火した」側に出るかを確認します。出なければ原因1（トリガー条件）です。プレビューがつながらない場合は<a href="https://lnx.co.jp/column/analytics/gtm-preview-not-connecting/">GTMプレビューが接続できない原因と直し方</a>を参照してください</li>
+<li><strong>手順2：送られたイベント名と測定IDを控える。</strong>プレビュー画面でタグの中身を開き、イベント名のつづり（大文字・小文字まで）と、送り先の測定ID（G-から始まる値）が、見ているGA4プロパティと一致するかを確かめます</li>
+<li><strong>手順3：DebugViewで受信を見る。</strong>GA4の管理画面のDebugViewに、手順2のイベント名とパラメータが届いているかを確認します。届いていればGA4までは来ています</li>
+<li><strong>手順4：リアルタイムレポートで見る。</strong>デバッグではない通常のブラウザ（社外の回線のスマートフォンなど）で操作し、「イベント名ごとのイベント発生数」に出るかを確認します。DebugViewには出るのにここで出ない場合は、データフィルタの状態を確認します</li>
+<li><strong>手順5：翌日以降にイベントレポートで見る。</strong>発生から24時間以上たってから、期間を広げてイベントレポートを開きます</li>
+<li><strong>手順6：パラメータはカスタムディメンションを確認する。</strong>管理画面のカスタム定義に、見たいパラメータ名がつづりどおりに登録されているか、範囲（イベント・ユーザー）が合っているかを確認します</li>
+</ul>
+</div>
+<div class="highlight-card">
+<p><strong>ポイント：</strong>手順1〜3で止まるなら「サイト・タグの側」、手順4〜6で止まるなら「GA4の設定・処理の側」の問題です。この線引きができると、制作会社に頼むべきか、GA4の管理画面で直せるかがはっきりします。</p>
+</div>
+
+<h2 id="fix">原因別の直し方</h2>
+<table class="compare-table">
+<tr><th>原因</th><th>直し方</th><th>過去のデータ</th></tr>
+<tr><td>タグが発火していない</td><td>トリガー条件をページの実際の作りに合わせる。直したらプレビューで確認し、コンテナを公開する</td><td>戻らない</td></tr>
+<tr><td>測定IDの違い</td><td>本番のプロパティの測定IDに統一する。GTMでは変数にまとめ、タグごとに手入力しない</td><td>別のプロパティに入った分は移せない</td></tr>
+<tr><td>イベント名の誤り</td><td>計測設計書の名前に合わせてタグを直す。急ぐ場合は、GA4の管理画面の「イベントを変更」で名前をそろえる方法もある</td><td>戻らない</td></tr>
+<tr><td>反映待ち</td><td>24時間以上待ってから確認する</td><td>時間がたてば表示される</td></tr>
+<tr><td>データフィルタ</td><td>フィルタの対象と状態を確認し、テストは除外されない環境で行う</td><td>除外された分は戻らない</td></tr>
+<tr><td>カスタムディメンション未登録</td><td>パラメータ名どおりに登録し、24〜48時間待つ</td><td>登録前の分は見られない前提で考える</td></tr>
+</table>
+<p>管理画面の「イベントを変更」は、名前の誤りを後から直すのに便利ですが、公式ヘルプでは過去のデータには適用されないこと、変更が有効になるまで1時間以上かかること、変更できる数に上限があることが示されています。（出典：<a href="https://support.google.com/analytics/answer/10085872?hl=ja" target="_blank" rel="noopener">[GA4] イベントの名前を変更して新しいイベントを生成する｜アナリティクス ヘルプ</a>）根本的には、タグの側で正しい名前を送るように直すのが確実です。</p>
+
+<h2 id="prevent">次から表示されない状態を防ぐ決めごと</h2>
+<div class="compare-grid">
+<div class="compare-card"><p class="compare-card__label">NAMING</p><h4>名前は設計書から写す</h4><ul><li>イベント名・パラメータ名は小文字とアンダースコアに統一する</li><li>タグに名前を手で打たず、設計書からコピーする</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">REGISTER</p><h4>タグとカスタム定義はセットで作る</h4><ul><li>パラメータを追加した日に、カスタムディメンションも登録する</li><li>登録日を設計書に書いておき、それ以前の分は比較しない</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">TEST</p><h4>確認は2つの環境で</h4><ul><li>DebugViewでの確認に加え、社外の回線でリアルタイムを見る</li><li>翌日にイベントレポートを開くところまでを「確認完了」とする</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">RECORD</p><h4>変更の記録を残す</h4><ul><li>GTMのバージョン名に変更内容を書く</li><li>フィルタやイベント変更の設定日を記録する</li></ul></div>
+</div>
+<p>イベント名やパラメータの決め方そのものは、<a href="https://lnx.co.jp/column/analytics/ga4-event-design/">GA4のイベント設計｜計測設計書の作り方</a>で詳しく整理しています。</p>
+
+<h2 id="judge">それでも解決しないときの判断の目安</h2>
+<ul>
+<li><strong>プレビューでタグは発火しているのに、DebugViewに何も届かない</strong>場合は、同意管理ツール（Cookieバナー）での送信の止まり方や、サイト側のスクリプトの読み込み順を、制作会社と一緒に確認します</li>
+<li><strong>リアルタイムには出るのに、3日たってもイベントレポートに出ない</strong>場合は、データフィルタ、レポートのカスタマイズ（表示するイベントを絞っていないか）、プロパティの取り違えを順に確認します</li>
+<li><strong>同じ症状が複数のイベントで起きている</strong>場合は、個別のタグではなく、GTMのコンテナ全体やGoogleタグの設定に問題がある可能性が高いため、計測全体の点検を検討します</li>
+<li><strong>広告の成果判断にそのイベントを使っている</strong>場合は、直るまでの期間の数字を判断に使わないよう、関係者に期間を共有します</li>
+</ul>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>カスタムイベントが表示されないという相談では、設定そのものより「確認を途中でやめてしまった」ことが原因になっている場面をよく見ます。DebugViewで届いたことを確かめて完了にしてしまい、翌日にレポートを開いたら出ていない、パラメータの値が選べない、と気づくのは数週間後、ということが少なくありません。</p>
+<p>当社では、タグの追加とカスタムディメンションの登録を1つの作業として扱い、翌日にイベントレポートで値を確かめるところまでを手順に含めています。計測できていない期間が長いほど、広告やLPの改善の判断を誤るためです。</p>
+<p>LnXの広告運用代行では、広告の運用に加えて、GA4・GTM・各媒体のタグ・コンバージョン計測といった計測環境の構築まで対応しています。必要な数字がレポートに出る状態から整えたい場合はご相談ください。</p>
+<p>※GA4の画面の名前や仕様は更新されることがあります。最新の情報は公式ヘルプでご確認ください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">Web広告運用代行</p>
+<div class="article-cta__title">必要な数字が確実にレポートに出る計測環境を整えませんか</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/ad-lp/">広告運用代行の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>DebugViewには出るのに、イベントレポートに出ません。</summary><div class="article-faq__body"><p>イベントのデータがレポートに表示されるまでには、発生から最大で24時間かかります。翌日以降に期間を広げて確認してください。それでも出ない場合は、デベロッパー トラフィックや内部トラフィックのデータフィルタで除外されていないかを確認します。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>イベント名は表示されるのに、パラメータの値が選べません。</summary><div class="article-faq__body"><p>イベントと一緒に送ったパラメータは、カスタムディメンションやカスタム指標として登録しないとレポートの項目として使えません。管理画面のカスタム定義にパラメータ名どおりに登録し、24〜48時間待ってから確認してください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>カスタムディメンションを登録すれば、過去のデータも見られますか？</summary><div class="article-faq__body"><p>当社の運用では、登録した時点より前に送られたデータには反映されない前提で扱っています。登録した日を記録し、それ以降の期間で分析するようにしてください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>イベント名を間違えて設定してしまいました。過去の分も直せますか？</summary><div class="article-faq__body"><p>タグを直しても、管理画面の「イベントを変更」を使っても、過去のデータには適用されません。直した日付を記録し、それ以前と以後を分けて見るようにしてください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>社内のパソコンでテストすると、イベントが記録されないことがあります。</summary><div class="article-faq__body"><p>内部トラフィックのフィルタで社内のIPアドレスを除外している場合や、デベロッパー トラフィックのフィルタが働いている場合は、テストの操作がレポートに残らないことがあります。フィルタの設定を確認し、社外の回線の端末でも確かめてください。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/ga4-cv-not-tracking/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GA4でコンバージョンが計測されない原因と確認手順</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/gtm-preview-not-connecting/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GTMプレビューが接続できない原因と直し方</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/ga4-event-design/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GA4のイベント設計｜計測設計書の作り方</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#where">まず確認：どこに出ていないのか</a></li><li><a href="#causes">カスタムイベントが表示されない主な原因</a></li><li><a href="#steps">自分で確かめる手順</a></li><li><a href="#fix">原因別の直し方</a></li><li><a href="#prevent">次から表示されない状態を防ぐ決めごと</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
