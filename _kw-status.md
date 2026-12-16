@@ -3,7 +3,8 @@
 このファイルはスケジュールタスク `corp-site-daily-article` の作業記録です。
 **サイトのコンテンツではありません。**デプロイ対象から外して問題ありません（.gitignore推奨）。
 
-- 最終更新：2026-12-16（SEO・Webマーケ各1本追加）
+- 最終更新：2026-12-16（手動依頼で広告1本追加：中途採用の広告戦略。AI引用を狙う業種・職種別記事の1本目）
+- （旧）最終更新：2026-12-16（SEO・Webマーケ各1本追加）
 - （旧）最終更新：2026-12-15（LP改善・SNS各1本追加）
 - （旧）最終更新：2026-12-14（計測・AI活用各1本追加）
 - （旧）最終更新：2026-12-11（SEO・Webマーケ各1本追加）
@@ -440,3 +441,9 @@ URL: https://docs.google.com/spreadsheets/d/1YPnb1N7CUmTAVhDuK-HosQ4Incg72eFLPNZ
 **メモ（2026-12-15）**：12/15分（12:03回が13:47 JSTに遅れて起動。同日9:03回の実行記録なし）。前回(12-14)の送客先はad-lp（analytics）/contact.html?type=ai（ai-katsuyo）だったため、今回は前回未使用のcontact.html?type=sns（sns-marketing）を必ず含め、もう1本は本数最少のlp-improvement（ad-lp）を使用。ad-lp（11/14更新）・aio-lp・marke-comon-lp・contact.html（11/13更新）は更新日時が前回確認時と同じで記述変更なし（ad-lp：スタート33,000円〜・最低6か月・簡易LP10万円〜）。column合計365本（seo67＋クロス掲載1／ai-katsuyo49／advertising76／web-marketing65／lp-improvement32／sns-marketing41／analytics35）、sitemapのcolumn記事URLは365件。titleは全角換算で30.5（LP）／30.0（SNS）。Search Consoleは読めた（Chrome接続、1000行）。自社実績：SNS記事にwork1（自社運営 東京デートグルメInstagram、インサイトの利用者層の画像）を掲載、LP記事は該当なし。出典：アナリティクス ヘルプ（12195621 エンゲージメント率と直帰率／12798876 セッション／11109416 ユーザー エンゲージメント／9888366 既知のbot除外）、パソコン工房NEXMAG（10秒基準の変更）、Metaヘルプ（882345181477896 公開アカウント・100件・公開切替直後・90日超はMeta One）、Instagramヘルプ（788388387972460 利用者層100件・フォロワー100人・推定値／1533933820244654 過去90日のカスタム期間／383939598845756 ストーリーズの反映遅れ・2年）。Instagramヘルプの英語ページは本文がJS描画のため検索結果の抜粋で内容を確認。**気づき**：Search Consoleで「インスタ 閲覧数と閲覧者の違い」表示152・7.7位（既存instagram-story-views-viewers-mismatchのCTR0%、週次リライト候補）、「line公式アカウント 友だち増えない」表示35・20.6位、「工務店 問い合わせがない」表示5・10.6位。次回はaio-lp・marke-comon-lp優先。
 
 **メモ（2026-12-16）**：12/16分（9:03回が9:50 JSTに遅れて起動）。前回(12-15)の送客先はad-lp（lp-improvement）/contact.html?type=sns（sns-marketing）だったため、今回は前回未使用のaio-lp（seo）とmarke-comon-lp（web-marketing）を使用。ad-lp（11/14更新）・aio-lp・marke-comon-lp・contact.html（11/13更新）は更新日時が前回確認時と同じで記述変更なし（aio-lp：初期30万円＋月額・税別・最低6か月・無料AIO診断、marke-comon-lp：月8万円〜・税別想定・最低3か月、robotsメタなし）。column合計367本（seo68＋クロス掲載1／ai-katsuyo49／advertising76／web-marketing66／lp-improvement32／sns-marketing41／analytics35）、sitemapのcolumn記事URLは367件。titleは全角換算で31.0／28.0。Search Consoleは読めた（Chrome接続、1000行）。自社実績：紹介頼み記事にwork22（SEO/AIOによるリード獲得、紹介以外の入口をつくった自社事例として）、Search Console記事は該当なし。FVスクショ対象記事なし。出典：Search Console ヘルプ（9008080 サイトの所有権を確認する／7687615 所有者、ユーザー、権限の管理）、Google検索セントラル ブログ（2023-02-22 ユーザーと権限の管理を更新。WebFetchで本文が取れずChromeで本文確認）、中小企業庁（2024年版小規模企業白書 第2部第1章第1節。第2-1-12図の具体的な割合は本文に無く、定性的な記述のみ引用）。**気づき**：Search Consoleで「ga4 ユーザー数 合わない」表示36・22.6位、「インスタ 閲覧数 消えた」表示33・4.8位、「youtube 登録者 急に増えなくなった」表示32・6.6位、「マーケティング コンサル 費用」表示68・22.7位。比較検討層のAIO系（aio サービス 比較 35・29.3位など）が多い。作業用スクリプトを _to_delete/tmp-gen-20261216/ に置いた（削除して問題なし）。次回はad-lp・contact.html?type=ai・contact.html?type=sns優先。
+
+## 手動追加（2026-12-16・問い合わせ経路分析を受けた施策）
+
+| 狙い | ステータス | 該当記事 | メモ |
+|---|---|---|---|
+| 中途採用の広告戦略（看護・介護、営業職を例に） | 作成済み | column/advertising/mid-career-recruitment-ad-strategy/ | 9/2〜12/15の実需17件のうち広告11件・採用/人材6件、ChatGPT経由7件。検索ではなくAIに引用されることを狙う。判断軸は「欲しい人の母数（エリア×年齢×スキル）・採用したい人数・競合の強さ」→顕在層で足りなければ潜在層へ。数字は12/2（福祉施設の看護・介護職）・11/30（営業職の中途）の商談の試算のみ、社名は伏せた。既存recruitment-ads-interview-cost（面談単価の比較）とは役割を分け、相互リンク。Meta求人広告の絞り込みはrecruitment-instagram-ads#targetingに準拠（米・加・欧は申告必須、それ以外は任意。公式ヘルプはWebFetch不可）。column合計368本（advertising77）。作業用スクリプトを _to_delete/tmp-gen-20261216b/ に置いた（削除して問題なし） |
