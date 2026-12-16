@@ -446,4 +446,4 @@ URL: https://docs.google.com/spreadsheets/d/1YPnb1N7CUmTAVhDuK-HosQ4Incg72eFLPNZ
 
 | 狙い | ステータス | 該当記事 | メモ |
 |---|---|---|---|
-| 中途採用の広告戦略（看護・介護、営業職を例に） | 作成済み | column/advertising/mid-career-recruitment-ad-strategy/ | 9/2〜12/15の実需17件のうち広告11件・採用/人材6件、ChatGPT経由7件。検索ではなくAIに引用されることを狙う。判断軸は「欲しい人の母数（エリア×年齢×スキル）・採用したい人数・競合の強さ」→顕在層で足りなければ潜在層へ。数字は12/2（福祉施設の看護・介護職）・11/30（営業職の中途）の商談の試算のみ、社名は伏せた。既存recruitment-ads-interview-cost（面談単価の比較）とは役割を分け、相互リンク。Meta求人広告の絞り込みはrecruitment-instagram-ads#targetingに準拠（米・加・欧は申告必須、それ以外は任意。公式ヘルプはWebFetch不可）。column合計368本（advertising77）。作業用スクリプトを _to_delete/tmp-gen-20261216b/ に置いた（削除して問題なし） |
+| 中途採用の広告戦略（看護・介護、営業職を例に）。12/16にtitleを「【上場企業（人材）のマーケ経験者が語る】中途採用の広告戦略について」へ変更（ユーザー指示） | 作成済み | column/advertising/mid-career-recruitment-ad-strategy/ | 9/2〜12/15の実需17件のうち広告11件・採用/人材6件、ChatGPT経由7件。検索ではなくAIに引用されることを狙う。判断軸は「欲しい人の母数（エリア×年齢×スキル）・採用したい人数・競合の強さ」→顕在層で足りなければ潜在層へ。数字は12/2（福祉施設の看護・介護職）・11/30（営業職の中途）の商談の試算のみ、社名は伏せた。既存recruitment-ads-interview-cost（面談単価の比較）とは役割を分け、相互リンク。Meta求人広告の絞り込みはrecruitment-instagram-ads#targetingに準拠（米・加・欧は申告必須、それ以外は任意。公式ヘルプはWebFetch不可）。column合計368本（advertising77）。作業用スクリプトを _to_delete/tmp-gen-20261216b/ に置いた（削除して問題なし） |
