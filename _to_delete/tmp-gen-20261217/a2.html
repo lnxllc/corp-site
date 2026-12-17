@@ -1,0 +1,115 @@
+
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>ChatGPTにExcelを読み込めないときの症状の3つの分け方</li><li>アップロードできない・一部しか読まない・数字が違う、それぞれの原因</li><li>ChatGPTが読みやすいExcelに整える手順</li><li>業務で使う前に確かめたい、数字の検証と社内データの扱い</li>
+</ul>
+</div>
+<p>売上表や広告のレポート、顧客リストのExcelをChatGPTに渡して集計や分析を頼んだのに、エラーで読み込めない、読み込めたのに一部の行しか見ていない、出てきた数字が元のファイルと合わない。業務でChatGPTを使い始めた会社から、よく聞く悩みです。この記事では、症状ごとに原因を切り分け、ChatGPTに正しく読ませるための整え方を整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>ChatGPTがExcelを読み込めない原因は、ファイルの大きさや回数の上限、プランやワークスペースの設定、そしてExcelの作りの3つに分かれます。特に多いのは、結合セルや1つのシートに複数の表がある、空行で表が分かれているなど、人には見やすくても機械には読みにくい作りです。1行目に見出し、1行に1件の形に整え、必要なシートだけを値で渡すと、多くは解決します。出てきた数字は、行数と合計をExcel側と照らし合わせてから使ってください。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#symptoms">まず症状を3つに分ける</a></li><li><a href="#upload">アップロードできないときの原因と対処</a></li><li><a href="#partial">読み込めたのに一部しか分析しない原因</a></li><li><a href="#prepare">ChatGPTが読みやすいExcelに整える手順</a></li><li><a href="#verify">出てきた数字が正しいか確かめる方法</a></li><li><a href="#security">会社のExcelを渡す前に確認したいこと</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="symptoms">まず症状を3つに分ける</h2>
+<p>「Excelを読み込めない」と一口に言っても、起きていることは大きく3つに分かれます。どれに当てはまるかで、見るべき場所が変わります。</p>
+<table class="cost-table">
+<tr><th>症状</th><th>よくある見え方</th><th>主な原因の場所</th></tr>
+<tr><td>A. アップロードできない</td><td>添付の時点でエラーになる、「アップロードの上限に達しました」と出る</td><td>ファイルの大きさ・形式、回数の上限、プランや設定</td></tr>
+<tr><td>B. 読み込めたが中身を読めていない</td><td>「データを確認できません」と返る、一部の行や1枚目のシートしか見ていない</td><td>Excelの作り（結合セル・複数の表・空行・数式・画像）</td></tr>
+<tr><td>C. 読んだが数字が違う</td><td>合計や件数が元のファイルと合わない、存在しない値が出てくる</td><td>読み取りの前提のずれ、集計の方法、確認不足</td></tr>
+</table>
+<p>まずは、同じファイルを新しいチャットに添付し、「このファイルのシート名、各シートの行数と列の見出しを教えてください」とだけ頼んでみてください。ここで正しく答えられればB・Cの問題、ここで止まるならAの問題と切り分けられます。</p>
+
+<h2 id="upload">アップロードできないときの原因と対処</h2>
+<p>OpenAIのヘルプでは、ChatGPTで扱えるスプレッドシートの形式として、XLSX・XLS・CSV・TSV・ODSが挙げられています。またCSVやスプレッドシートのファイルサイズの上限は、1行あたりの大きさにもよりますが約50MBとされています。（出典：<a href="https://help.openai.com/en/articles/8555545" target="_blank" rel="noopener">Uploading files, audio, and videos to ChatGPT｜OpenAI Help Center</a>）</p>
+<p>同じヘルプでは、アップロードは3時間ごとに80ファイルまで、無料プランは1日3ファイルまでとされ、混雑時にはOpenAIがこの上限を下げる場合があるとも書かれています。最近ほとんどアップロードしていないのに上限のメッセージが出るときは、ログインしているアカウントとプランを確かめ、表示された時刻まで待つよう案内されています。失敗したアップロードも回数に数えられることがある点に注意してください。（出典：<a href="https://help.openai.com/en/articles/8555545" target="_blank" rel="noopener">Uploading files, audio, and videos to ChatGPT｜OpenAI Help Center</a>）</p>
+<div class="checklist">
+<p class="checklist__title">アップロードできないときの確認項目</p>
+<ul>
+<li><strong>ファイルの大きさ：</strong>約50MBに近い、または超えていないか。不要なシート・列・画像を消して軽くする</li>
+<li><strong>ファイルの形式：</strong>マクロ付き（.xlsm）など、上の一覧に無い形式ではないか。XLSXかCSVで保存し直す</li>
+<li><strong>パスワード・保護：</strong>開くのにパスワードが必要なファイルではないか。公式ヘルプに記載はないが、中身を読み取れない原因になりうるため、保護を外したコピーで試す</li>
+<li><strong>回数の上限：</strong>短時間に何度も添付し直していないか。表示された時刻まで待つ</li>
+<li><strong>プラン・設定：</strong>会社のワークスペースで、ファイルのアップロードやデータ分析の機能が管理者によって制限されていないか</li>
+<li><strong>障害：</strong>OpenAIのステータスページで、アップロードに影響する障害が出ていないか</li>
+</ul>
+</div>
+<p>使えるファイル形式や機能は、モデル・プラン・ワークスペースの設定・アカウントで変わるとヘルプに書かれています。（出典：<a href="https://help.openai.com/en/articles/8437071" target="_blank" rel="noopener">Data analysis with ChatGPT｜OpenAI Help Center</a>）会社のアカウントで自分だけ使えない場合は、個人の操作ではなく、管理者側の設定を確かめるのが近道です。</p>
+
+<h2 id="partial">読み込めたのに一部しか分析しない原因</h2>
+<p>アップロードは成功したのに、分析が途中で止まる、一部の行しか見ていない、というのが最も相談の多い症状です。OpenAIのヘルプでも、ファイルが大きすぎる・複雑すぎる・画像が多い・構造が整っていない場合は、アップロードできても全体を分析できないことがあると説明されています。スプレッドシートでは、数式の数や複雑さも処理に影響するとされています。（出典：<a href="https://help.openai.com/en/articles/8437071" target="_blank" rel="noopener">Data analysis with ChatGPT｜OpenAI Help Center</a>）</p>
+<p>同じヘルプで「避けるもの」として挙げられているのは、1つのシートに関係のない複数の表を置くこと、データを分断する空の行や列、分析してほしい値が画像の中にあることです。（出典：<a href="https://help.openai.com/en/articles/8437071" target="_blank" rel="noopener">Data analysis with ChatGPT｜OpenAI Help Center</a>）当社が実際の業務ファイルで引っかかりやすいと見ているのは、次のような作りです。</p>
+<table class="cost-table">
+<tr><th>Excelの作り</th><th>起きやすいこと</th></tr>
+<tr><td>結合セルの見出し、2〜3行にわたる見出し</td><td>列の名前を正しく取れず、列がずれたり「名前の無い列」になったりする</td></tr>
+<tr><td>1つのシートに月別の表を横や縦に並べている</td><td>どこからどこまでが1つの表か分からず、最初の表だけを読む</td></tr>
+<tr><td>小計・合計の行が途中に入っている</td><td>小計も1件のデータとして数え、合計が二重になる</td></tr>
+<tr><td>「1,200円」「-」「未定」など文字と数字が混ざった列</td><td>数値として扱えず、集計から外れる</td></tr>
+<tr><td>他のシートやファイルを参照する数式が多い</td><td>計算結果が取れない、処理が重くなる</td></tr>
+<tr><td>グラフや画像の中にしか無い数字</td><td>値として読めない</td></tr>
+</table>
+<p>人が見るために作った「報告用の表」ほど、こうした作りになりがちです。ChatGPTに渡すのは、報告用の表ではなく、<strong>その元になっている明細のデータ</strong>にするのが基本です。</p>
+
+<h2 id="prepare">ChatGPTが読みやすいExcelに整える手順</h2>
+<p>OpenAIのヘルプでは、1行目に分かりやすい列の見出しを置き、1行に1件、平易な言葉の列名にすることが勧められています。（出典：<a href="https://help.openai.com/en/articles/8437071" target="_blank" rel="noopener">Data analysis with ChatGPT｜OpenAI Help Center</a>）これを実務の手順にすると、次のようになります。</p>
+<div class="checklist">
+<p class="checklist__title">整える手順（元のファイルは残し、コピーで作業する）</p>
+<ul>
+<li><strong>手順1：</strong>分析に使うシートだけを残し、ほかのシートは削除する</li>
+<li><strong>手順2：</strong>シート全体をコピーし、「値として貼り付け」で数式を外す</li>
+<li><strong>手順3：</strong>結合セルを解除し、見出しを1行目の1行だけにする。列名は「売上（税込・円）」のように中身と単位が分かる言葉にする</li>
+<li><strong>手順4：</strong>小計・合計の行、空行、空の列、メモ書きのセルを消し、1行に1件の明細だけにする</li>
+<li><strong>手順5：</strong>数値の列から「円」「件」や「-」を除き、日付は「2026-12-01」のような1つの書き方にそろえる</li>
+<li><strong>手順6：</strong>重いときはCSVで保存する。月や部署ごとにファイルを分けるのも有効</li>
+</ul>
+</div>
+<p>CSVで保存すると軽くなる一方、開いたときに文字化けすることがあります。その場合は<a href="https://lnx.co.jp/column/ai-katsuyo/chatgpt-csv-mojibake/">ChatGPTのCSVが文字化けする原因と直し方</a>を参考にしてください。</p>
+<p>依頼の文章も大事です。「この表を分析して」だけでは、ChatGPTが意図と違う方法やグラフを選ぶことがあると、ヘルプにも書かれています。（出典：<a href="https://help.openai.com/en/articles/8437071" target="_blank" rel="noopener">Data analysis with ChatGPT｜OpenAI Help Center</a>）「『商品カテゴリ』列ごとに『売上（税込・円）』の合計を出し、多い順に表にしてください」のように、<strong>使う列・計算・まとめ方</strong>を具体的に書くと、結果が安定します。</p>
+
+<h2 id="verify">出てきた数字が正しいか確かめる方法</h2>
+<p>症状Cの「数字が違う」は、気づかずに使ってしまうと一番影響の大きい問題です。ChatGPTがPythonで分析した場合は、結果を信頼する前に、生成されたコード・出力・前提を確認するようヘルプで案内されています。（出典：<a href="https://help.openai.com/en/articles/8437071" target="_blank" rel="noopener">Data analysis with ChatGPT｜OpenAI Help Center</a>）当社では、業務の数字に使う前に次の3つを必ず確かめています。</p>
+<ul>
+<li><strong>行数と列名の確認</strong>：分析の前に「読み込んだ行数と列名を一覧にして」と頼み、Excel側の行数と一致するかを見る</li>
+<li><strong>合計の照合</strong>：主な数値の列の合計を出してもらい、Excel側のSUMと一致するかを見る。ずれていれば、小計行の二重計上や、数値として読めなかった行がある</li>
+<li><strong>方法の確認</strong>：「どの列を、どう計算したか」を説明させる。条件の付け方（期間・除外した行）が自分の意図と同じかを確かめる</li>
+</ul>
+<p>文章だけで計算させると、桁や合計を間違えることがあります。計算の間違いが起きる理由と防ぎ方は<a href="https://lnx.co.jp/column/ai-katsuyo/chatgpt-calculation-errors-business/">ChatGPTが計算を間違える原因と業務での防ぎ方</a>で詳しく解説しています。</p>
+<div class="highlight-card">
+<p><strong>ポイント：</strong>ChatGPTの集計は「下書き」として扱い、報告や意思決定に使う数字は、行数と合計の2点をExcel側と照らし合わせてから使う。このひと手間で、大きな間違いの多くは防げます。</p>
+</div>
+
+<h2 id="security">会社のExcelを渡す前に確認したいこと</h2>
+<p>顧客リストや売上の明細には、個人情報や取引先の情報が含まれていることがあります。OpenAIのヘルプでは、アップロードした内容がモデルの改善に使われるかどうかは利用するサービスとデータの設定によって異なり、APIやChatGPT Enterpriseなどの法人向けサービスに送られた内容はモデルの改善に使わないとされています。（出典：<a href="https://help.openai.com/en/articles/8555545" target="_blank" rel="noopener">Uploading files, audio, and videos to ChatGPT｜OpenAI Help Center</a>）</p>
+<ul>
+<li>個人のアカウントで会社のファイルを扱っていないか、社内のルールと照らし合わせる</li>
+<li>分析に不要な氏名・電話番号・メールアドレスなどの列は、渡す前に消すか、記号に置き換える</li>
+<li>チャットを削除しても、ライブラリなどに保存されたファイルは別に削除が必要な場合がある。ヘルプでも、保存したファイルとチャットの削除は別の操作とされている（出典：<a href="https://help.openai.com/en/articles/8555545" target="_blank" rel="noopener">Uploading files, audio, and videos to ChatGPT｜OpenAI Help Center</a>）</li>
+</ul>
+<p>学習への利用設定やシャドーAIの防ぎ方は<a href="https://lnx.co.jp/column/ai-katsuyo/ai-data-security-settings/">生成AIの情報漏洩リスクはどこにある？シャドーAI・学習利用設定・取引先との合意</a>で、誤って個人情報を入力してしまった場合の対応は<a href="https://lnx.co.jp/column/ai-katsuyo/chatgpt-personal-info-entered-response/">ChatGPTに個人情報を入力してしまった時の会社の初動</a>で解説しています。個人情報の取扱いについて個別の判断が必要な場合は、弁護士等の専門家にご確認ください。</p>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>ChatGPTにExcelを読ませてうまくいかない原因は、ChatGPTの性能よりも、<strong>渡しているExcelが人に見せるための表になっている</strong>ことである場合が多いと、当社は見ています。結合セルや小計行の入った報告用の表を、明細の形に戻すだけで、同じファイルとは思えないほど結果が安定することは珍しくありません。</p>
+<p>そのうえで、業務で継続的に使うなら、毎回手で整えるのではなく、「ChatGPTに渡す用の明細を、どこから・どの形で出すか」を決めておくことが大切です。システムから書き出すCSVの形をそろえ、確認の手順（行数と合計の照合）を社内の決まりにしておけば、担当者が変わっても同じ品質で使えます。</p>
+<p>LnXでは、生成AIを社内の業務に組み込むための進め方の整理や、データの渡し方・確認の手順づくりのご相談をお受けしています。売上や広告のデータをAIで扱う仕組みを整えたい場合は、お問い合わせください。</p>
+<p>※ChatGPTの機能・上限・画面は更新されます。利用前に最新の公式ヘルプもご確認ください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">AI活用のご相談</p>
+<div class="article-cta__title">ExcelのデータをAIで正しく扱うための、渡し方と確認の手順を一緒に整えます</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/contact.html?type=ai">AI活用について相談する</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+{FAQ}
+</div>
+<!-- 関連記事 -->
+{RELATED}
+<!-- 著者 -->
+{AUTHOR}

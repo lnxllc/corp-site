@@ -1,0 +1,117 @@
+
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>GA4の「Direct」が、実際には何を数えているのか</li><li>Directが急に増えるときによくある原因7つ</li><li>増えた分がどこから来たのかを切り分ける確認手順</li><li>原因別の直し方と、様子を見てよいケースの目安</li>
+</ul>
+</div>
+<p>GA4の「トラフィック獲得」レポートを開いたら、Direct（ダイレクト）のセッションが先月より急に増えていた。指名で来る人が増えたのなら良い知らせですが、広告やSNSから来た人がDirectに数えられているだけなら、施策の成果を正しく判断できなくなります。この記事では、Directが増えた理由を確かめる順番と、直すべき増え方かどうかの見分け方を整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>GA4のDirectは「URLを直接入力した人」ではなく、「どこから来たか分からなかった訪問」の集まりです。急に増えたときは、UTMの付いていないリンク、アプリ内ブラウザ、リダイレクトでのパラメータ消失、計測タグの変更、botのどれかであることが多いです。まず増え始めた日と、増えたランディングページ・端末を特定してください。それだけで、ほとんどの原因は絞り込めます。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#what-direct">GA4のDirectは「参照元が分からない訪問」</a></li><li><a href="#causes">Directが急に増える原因7つ</a></li><li><a href="#steps">増えた分の出どころを切り分ける確認手順</a></li><li><a href="#fix">原因別の直し方</a></li><li><a href="#ads">広告の成果がDirectに紛れていないか確かめる</a></li><li><a href="#judge">様子を見てよい増え方・すぐ直す増え方</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="what-direct">GA4のDirectは「参照元が分からない訪問」</h2>
+<p>GA4のデフォルト チャネル グループでは、参照元が「(direct)」、メディアが「(none)」または「(not set)」のセッションがDirectに分類されます。（出典：<a href="https://support.google.com/analytics/answer/9756891?hl=ja" target="_blank" rel="noopener">[GA4] デフォルト チャネル グループ｜アナリティクス ヘルプ</a>）つまり、<strong>前のページの情報（リファラー）も、UTMなどのキャンペーン情報も無かった訪問</strong>が、まとめてDirectに入ります。</p>
+<p>Googleのヘルプでは、(direct) / (none) になる主な理由として次の3つが挙げられています。（出典：<a href="https://support.google.com/analytics/answer/15258820?hl=en" target="_blank" rel="noopener">[GA4] Understand (direct) / (none) traffic｜Analytics Help</a>）</p>
+<table class="cost-table">
+<tr><th>理由</th><th>具体例</th></tr>
+<tr><td>流入元の情報が欠けている</td><td>UTMの付いていないリンク、リダイレクトでパラメータが落ちる、短縮URLを経由する</td></tr>
+<tr><td>直接・オフラインからのアクセス</td><td>URLの直接入力、ブックマーク、PDFやWordの資料内のリンク</td></tr>
+<tr><td>広告ブロッカー</td><td>流入元の判定に使うCookieなどがブロックされる</td></tr>
+</table>
+<p>ここで大事なのは、Directが増えた＝指名やリピーターが増えた、とは限らないことです。むしろ<strong>計測で流入元を取りこぼした量が増えた</strong>可能性を先に疑うほうが、判断を誤りにくくなります。</p>
+<div class="highlight-card">
+<p><strong>ポイント：</strong>Directは「行き先の分からない荷物置き場」のようなものです。急に増えたら、置き場に何が新しく入ってきたのかを調べる、という考え方で進めます。</p>
+</div>
+
+<h2 id="causes">Directが急に増える原因7つ</h2>
+<p>当社が計測の点検で、Directが急に増えた相談を受けたときに確認する原因は、次の7つです。複数が重なっていることもあります。</p>
+<table class="cost-table">
+<tr><th>原因</th><th>起きていること</th><th>増え方の特徴</th></tr>
+<tr><td>1. UTMの無いリンクを配った</td><td>メルマガ、LINE公式アカウントの配信、チラシのQRコード、営業資料のPDFなどのリンクにUTMが付いていない</td><td>配信日・配布日に合わせて山ができる</td></tr>
+<tr><td>2. アプリ内ブラウザ・メールアプリ経由が増えた</td><td>アプリによっては、リンク元の情報がブラウザに渡らない</td><td>スマホ、特定のブラウザに偏る</td></tr>
+<tr><td>3. リダイレクトや短縮URLでパラメータが消えた</td><td>URLの変更、httpからhttpsへの転送、短縮URLの経由で、UTMやリファラーが落ちる</td><td>特定のランディングページだけ増える</td></tr>
+<tr><td>4. 広告のリンク設定が変わった</td><td>広告のURLからUTMが外れた、入稿し直したときにパラメータを付け忘れた</td><td>広告のセッションが減り、その分Directが増える</td></tr>
+<tr><td>5. 計測タグ・サイトの変更</td><td>リニューアル、ドメイン変更、予約や決済の外部ページの追加、タグの入れ替え</td><td>変更した日から段差のように増える</td></tr>
+<tr><td>6. botや不審なアクセス</td><td>機械的なアクセスがリファラー無しで届く</td><td>特定の国・地域や、エンゲージメントがほぼ0のセッションに偏る</td></tr>
+<tr><td>7. 本当に指名・再訪が増えた</td><td>展示会、テレビやラジオ、チラシ、口コミなどで社名を知った人が直接来た</td><td>トップページへの流入が増え、問い合わせや回遊も伴う</td></tr>
+</table>
+<p>原因1と3は、Googleのヘルプでも、UTMの付いていないリンクや、リダイレクト・短縮URLによる情報の欠落として説明されています。（出典：<a href="https://support.google.com/analytics/answer/15258820?hl=en" target="_blank" rel="noopener">[GA4] Understand (direct) / (none) traffic｜Analytics Help</a>）原因2のアプリ内ブラウザは、アプリや端末の組み合わせによって挙動が違い、公式に一覧がまとまっているものではありません。当社の点検では、Instagram・LINE・メールアプリからの流入で、Directに入っていると見られる例をよく確認しています。</p>
+<p>原因6のbotについては、<a href="https://lnx.co.jp/column/analytics/ga4-china-bot-traffic-spike/">GA4で中国からのアクセスが急増した原因と対処</a>で、見分け方と除外の方法を詳しく解説しています。</p>
+
+<h2 id="steps">増えた分の出どころを切り分ける確認手順</h2>
+<p>次の順に進めると、多くの場合30分ほどで当たりがつきます。比べる期間は「増える前の同じ長さの期間」と「増えた後の期間」にそろえてください。</p>
+<div class="checklist">
+<p class="checklist__title">確認の順番</p>
+<ul>
+<li><strong>手順1：</strong>「トラフィック獲得」レポートで、セッションのデフォルト チャネル グループをDirectに絞り、日別の推移を見る。<strong>増え始めた日</strong>と、徐々に増えたのか段差のように増えたのかを確かめる</li>
+<li><strong>手順2：</strong>増え始めた日を、社内の予定と照らし合わせる。メルマガ・LINE配信、チラシ配布、広告の入稿し直し、サイトの更新、タグの変更が無かったかを確かめる</li>
+<li><strong>手順3：</strong>データ探索で、Directのセッションを「ランディングページ」別に並べる。トップページ以外の特定のページだけ増えていれば、そのページへのリンクを配った先か、リダイレクトを疑う（原因1・3）</li>
+<li><strong>手順4：</strong>同じくDirectを「デバイス カテゴリ」「ブラウザ」別に見る。スマホの特定のブラウザに偏っていれば、アプリ内ブラウザを疑う（原因2）</li>
+<li><strong>手順5：</strong>「国」「エンゲージメント率」「平均エンゲージメント時間」を見る。特定の国に偏り、エンゲージメントがほとんど無ければbotを疑う（原因6）</li>
+<li><strong>手順6：</strong>広告やSNSなど他のチャネルのセッションが、同じ日に減っていないかを見る。減った分とDirectの増えた分が近ければ、流入元の取りこぼし（原因1〜5）の可能性が高い</li>
+<li><strong>手順7：</strong>Directのセッションからの問い合わせ・購入（キーイベント）が、セッションの増え方に合わせて増えているかを見る。成果も増えていれば、本当に指名や再訪が増えた（原因7）可能性がある</li>
+</ul>
+</div>
+<p>手順6が特に大事です。チャネルの合計がほとんど変わらないのに、広告やSNSが減ってDirectだけが増えているなら、<strong>来ている人の数は変わらず、ラベルの付け方が変わっただけ</strong>です。GA4の流入元の扱いの全体像は、公式ヘルプの説明も参考にしてください。（出典：<a href="https://support.google.com/analytics/answer/11242841?hl=ja" target="_blank" rel="noopener">[GA4] キャンペーンとトラフィック ソース｜アナリティクス ヘルプ</a>）</p>
+
+<h2 id="fix">原因別の直し方</h2>
+<div class="compare-grid">
+<div class="compare-card"><p class="compare-card__label">原因1・4：リンクの情報不足</p><h4>配るリンクに必ずUTMを付ける</h4><ul><li>メルマガ・LINE・QRコード・PDF資料・広告のURLにUTMを付ける</li><li>utm_source・utm_mediumの書き方を社内で1つの表にそろえる</li><li>広告は入稿し直すたびにURLのパラメータを確認する</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">原因3：リダイレクト</p><h4>転送でパラメータが残るか試す</h4><ul><li>UTM付きのURLを実際に開き、転送後のURLにパラメータが残るかを見る</li><li>旧URLからの転送ルール、短縮URLの使用をやめられるか検討する</li><li>転送先を、最終的に表示されるURLへ直接変える</li></ul></div>
+</div>
+<div class="compare-grid">
+<div class="compare-card"><p class="compare-card__label">原因5：サイト・タグの変更</p><h4>別ドメインのページを計測でつなぐ</h4><ul><li>予約・決済・フォームが別ドメインならクロスドメイン測定を設定する</li><li>決済代行などの不要な参照元は「除外する参照のリスト」に入れる</li><li>変更した日の前後で、全ページにタグが入っているかを確かめる</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">原因6：bot</p><h4>判断用のレポートから外す</h4><ul><li>国・地域やエンゲージメントの条件で比較用のセグメントを作る</li><li>サーバー側で防げるものはサーバー側で止める</li><li>過去のデータは消せないので、報告書に注記を残す</li></ul></div>
+</div>
+<p>UTMの付け方と命名のルールは、<a href="https://lnx.co.jp/column/analytics/utm-parameter-guide/">UTMパラメータの使い方｜GA4での確認手順つき</a>で詳しく解説しています。リダイレクトでパラメータやリファラーが落ちることは、Googleのヘルプでも原因の1つとされています。（出典：<a href="https://support.google.com/analytics/answer/15258820?hl=en" target="_blank" rel="noopener">[GA4] Understand (direct) / (none) traffic｜Analytics Help</a>）</p>
+<p>別ドメインの予約システムやカートをまたぐ場合は、クロスドメイン測定を設定すると、同じ人の移動として計測できます。（出典：<a href="https://support.google.com/analytics/answer/10071811?hl=ja" target="_blank" rel="noopener">[GA4] クロスドメイン測定のセットアップ｜アナリティクス ヘルプ</a>）決済代行サービスのように、流入元として数えたくないドメインは「除外する参照」に登録できます。ただし、すべてのページで手動で参照を無視させる設定は、流入元の情報を失うおそれがあるため、ヘルプでも勧められていません。（出典：<a href="https://support.google.com/analytics/answer/10327750?hl=en" target="_blank" rel="noopener">Identify unwanted referrals｜Analytics Help</a>）設定の手順は<a href="https://lnx.co.jp/column/analytics/cross-domain-tracking/">クロスドメイン計測の設定手順｜予約システム・カート・外部フォームをまたいだ成果を取りこぼさない</a>も参考にしてください。</p>
+<p>なお、設定を直しても<strong>過去のデータはDirectのまま</strong>です。直した日をメモしておき、その前後で数字を比べないようにしてください。</p>
+
+<h2 id="ads">広告の成果がDirectに紛れていないか確かめる</h2>
+<p>広告を出している会社で一番困るのは、広告から来た人や、広告経由の問い合わせがDirectに数えられ、<strong>広告の成果が実際より小さく見える</strong>ことです。そのまま予算を判断すると、効いている広告を止めてしまうおそれがあります。</p>
+<p>当社では、次の2つを月に一度並べて確認しています。</p>
+<ul>
+<li><strong>広告の管理画面のクリック数</strong>と、<strong>GA4で広告に分類されたセッション数</strong>の比率。毎月の比率が急に下がった月があれば、その月にUTMや連携の設定が崩れていないかを見ます</li>
+<li><strong>広告の管理画面のコンバージョン数</strong>と、<strong>GA4で広告に分類されたキーイベント数</strong>の比率。同じく急な変化を見ます</li>
+</ul>
+<p>クリック数とセッション数は、もともと定義が違うので一致しません。見るのは数の一致ではなく、<strong>比率の急な変化</strong>です。Google広告は自動タグ設定とGA4とのリンク、Meta広告などはURLのパラメータ欄の設定を、入稿し直したタイミングで確かめる習慣をつけると、取りこぼしを早く見つけられます。広告とGA4の数字がずれる理由そのものは、<a href="https://lnx.co.jp/column/analytics/meta-ads-ga4-gap/">GA4のセッション数・ユーザー数が合わない理由</a>で解説しています。</p>
+<p>Instagram広告などで、アプリ内ブラウザでLPが正しく動かない問題が重なっていることもあります。表示や動作の確認方法は<a href="https://lnx.co.jp/column/lp-improvement/instagram-ads-in-app-browser-lp/">インスタ広告のLPがアプリ内ブラウザで動かない原因</a>にまとめています。</p>
+
+<h2 id="judge">様子を見てよい増え方・すぐ直す増え方</h2>
+<p>Directが全体の何%なら正常という公式の基準はありません。業種やサイトの使われ方で大きく変わるためです。そのうえで、当社が実務で見ている目安は次のとおりです。</p>
+<ul>
+<li><strong>様子を見てよい</strong>：トップページへのDirectが増え、問い合わせや回遊も同じように増えている。展示会や取材、チラシなど、社名を知ってもらう出来事が直前にあった</li>
+<li><strong>配布物を直す</strong>：メルマガやLINEの配信日、チラシの配布日にだけ山ができる。次の配信からUTMを付ければ足ります</li>
+<li><strong>すぐ直す</strong>：広告やSNSのセッションが減った日から、同じくらいDirectが増えている。広告の判断に直接影響するため、リンクの設定やタグを当日中に確認してください</li>
+<li><strong>すぐ直す</strong>：サイトの変更日から段差のように増え、決済・予約の完了がDirectに付いている。クロスドメインや除外する参照の設定が必要です</li>
+<li><strong>判断用のデータから外す</strong>：特定の国に偏り、エンゲージメントがほとんど無い。botとして扱い、比較用のレポートから除きます</li>
+</ul>
+<p>Directとは別に、「Unassigned」が増えている場合は原因が違います。そちらは<a href="https://lnx.co.jp/column/analytics/ga4-unassigned-traffic/">GA4のUnassignedとは｜増える原因6つと直し方</a>で確認してください。</p>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>「Directが増えたのは、ブランドが知られてきたからだ」と受け止めたくなる気持ちはよく分かります。ただ、当社がこれまで点検してきた中では、Directの急な増加は、<strong>リンクの付け方やサイトの変更によって流入元が分からなくなった</strong>ことが原因である場合がほとんどでした。前向きに解釈する前に、増え始めた日とランディングページを確かめるだけで、判断の誤りは大きく減らせます。</p>
+<p>特に広告を出している場合、Directへの取りこぼしは「広告が効いていない」という誤った結論につながります。数字の土台が崩れたまま運用の改善を重ねても、正しい方向には進みません。</p>
+<p>LnXの広告運用代行では、広告の運用に加えて、GA4やコンバージョン計測などの計測環境の構築まで自社で対応しています。広告の成果を正しく判断できる計測から整えたい場合は、ご相談ください。</p>
+<p>※GA4の画面・ディメンション名・仕様は更新されます。設定を変える前に、最新の公式ヘルプもご確認ください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">Web広告運用代行</p>
+<div class="article-cta__title">広告の成果がDirectに埋もれていないか、計測から見直しませんか</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/ad-lp/">広告運用代行の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+{FAQ}
+</div>
+<!-- 関連記事 -->
+{RELATED}
+<!-- 著者 -->
+{AUTHOR}

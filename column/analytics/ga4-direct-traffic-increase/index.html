@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8"/>
+<title>GA4のDirectが急に増えた原因と確認手順 | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/analytics/ga4-direct-traffic-increase/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="GA4のDirectが急に増えた原因と確認手順 | LnX合同会社"/>
+<meta property="og:description" content="GA4のDirect（(direct)/(none)）が急に増えたときの原因と確認手順。Directは「参照元が分からない訪問」の集まりです。UTMの無いリンク、アプリ内ブラウザ、リダイレクト、広告のリンク設定、サイト変更、botなど原因7つの見分け方と、原因別の直し方、様子を見てよい増え方の目安を解説します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/analytics/ga4-direct-traffic-increase/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="GA4のDirectが急に増えた原因と確認手順 | LnX合同会社"/>
+<meta name="twitter:description" content="GA4のDirect（(direct)/(none)）が急に増えたときの原因と確認手順。Directは「参照元が分からない訪問」の集まりです。UTMの無いリンク、アプリ内ブラウザ、リダイレクト、広告のリンク設定、サイト変更、botなど原因7つの見分け方と、原因別の直し方、様子を見てよい増え方の目安を解説します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="GA4のDirect（(direct)/(none)）が急に増えたときの原因と確認手順。Directは「参照元が分からない訪問」の集まりです。UTMの無いリンク、アプリ内ブラウザ、リダイレクト、広告のリンク設定、サイト変更、botなど原因7つの見分け方と、原因別の直し方、様子を見てよい増え方の目安を解説します。" name="description"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GA4のDirectが急に増えた原因と確認手順",
+  "description": "GA4のDirect（(direct)/(none)）が急に増えたときの原因と確認手順。Directは「参照元が分からない訪問」の集まりです。UTMの無いリンク、アプリ内ブラウザ、リダイレクト、広告のリンク設定、サイト変更、botなど原因7つの見分け方と、原因別の直し方、様子を見てよい増え方の目安を解説します。",
+  "url": "https://lnx.co.jp/column/analytics/ga4-direct-traffic-increase/",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/analytics/ga4-direct-traffic-increase/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "計測・GA4",
+      "item": "https://lnx.co.jp/column/analytics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "GA4のDirectが急に増えた原因と確認手順",
+      "item": "https://lnx.co.jp/column/analytics/ga4-direct-traffic-increase/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "GA4のDirectが増えたのは、指名検索やリピーターが増えたからですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "そうとは限りません。GA4のDirectは、リファラーもUTMなどのキャンペーン情報も無かった訪問をまとめたものです。UTMの無いリンクやアプリ内ブラウザ、リダイレクトで流入元が分からなくなった訪問も含まれます。問い合わせや回遊も同じように増えているかを見て判断します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Directが増えた原因を最短で調べるには、どこを見ればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まず日別の推移で増え始めた日を特定し、その日に配信・配布・広告の入稿・サイトの変更が無かったかを確かめます。次にDirectのセッションをランディングページ、デバイス、ブラウザ、国別に分けて見ると、多くの原因は絞り込めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LINEやメルマガからの流入がDirectになってしまいます。どうすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "配信するリンクにUTMパラメータを付けてください。utm_sourceにline、utm_mediumにsocialやemailのように、社内で決めた書き方にそろえると、GA4で配信ごとの流入を分けて確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "設定を直せば、過去のDirectも正しい流入元に変わりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "変わりません。直した日以降のデータから反映されます。直した日を記録しておき、その前後で数字を単純に比べないようにしてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Directの割合は何%くらいなら正常ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "公式の基準はありません。業種やサイトの使われ方で大きく変わるため、割合そのものより、急な増え方と、ほかのチャネルが同じ日に減っていないかを確認するほうが役に立ちます。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/analytics/">計測・GA4</a>
+<span class="sep">/</span>
+<span class="cur">GA4のDirectが急に増えた原因と確認手順</span>
+</nav>
+<p class="article-hero__kicker"><span></span>計測・GA4</p>
+<h1 class="article-hero__title">GA4のDirectが<br/>急に増えた原因と確認手順</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-17">2026年12月17日</time>
+<span class="article-hero__tag">GA4</span><span class="article-hero__tag">計測</span><span class="article-hero__tag">Direct</span></div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>GA4の「Direct」が、実際には何を数えているのか</li><li>Directが急に増えるときによくある原因7つ</li><li>増えた分がどこから来たのかを切り分ける確認手順</li><li>原因別の直し方と、様子を見てよいケースの目安</li>
+</ul>
+</div>
+<p>GA4の「トラフィック獲得」レポートを開いたら、Direct（ダイレクト）のセッションが先月より急に増えていた。指名で来る人が増えたのなら良い知らせですが、広告やSNSから来た人がDirectに数えられているだけなら、施策の成果を正しく判断できなくなります。この記事では、Directが増えた理由を確かめる順番と、直すべき増え方かどうかの見分け方を整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>GA4のDirectは「URLを直接入力した人」ではなく、「どこから来たか分からなかった訪問」の集まりです。急に増えたときは、UTMの付いていないリンク、アプリ内ブラウザ、リダイレクトでのパラメータ消失、計測タグの変更、botのどれかであることが多いです。まず増え始めた日と、増えたランディングページ・端末を特定してください。それだけで、ほとんどの原因は絞り込めます。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#what-direct">GA4のDirectは「参照元が分からない訪問」</a></li><li><a href="#causes">Directが急に増える原因7つ</a></li><li><a href="#steps">増えた分の出どころを切り分ける確認手順</a></li><li><a href="#fix">原因別の直し方</a></li><li><a href="#ads">広告の成果がDirectに紛れていないか確かめる</a></li><li><a href="#judge">様子を見てよい増え方・すぐ直す増え方</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="what-direct">GA4のDirectは「参照元が分からない訪問」</h2>
+<p>GA4のデフォルト チャネル グループでは、参照元が「(direct)」、メディアが「(none)」または「(not set)」のセッションがDirectに分類されます。（出典：<a href="https://support.google.com/analytics/answer/9756891?hl=ja" target="_blank" rel="noopener">[GA4] デフォルト チャネル グループ｜アナリティクス ヘルプ</a>）つまり、<strong>前のページの情報（リファラー）も、UTMなどのキャンペーン情報も無かった訪問</strong>が、まとめてDirectに入ります。</p>
+<p>Googleのヘルプでは、(direct) / (none) になる主な理由として次の3つが挙げられています。（出典：<a href="https://support.google.com/analytics/answer/15258820?hl=en" target="_blank" rel="noopener">[GA4] Understand (direct) / (none) traffic｜Analytics Help</a>）</p>
+<table class="cost-table">
+<tr><th>理由</th><th>具体例</th></tr>
+<tr><td>流入元の情報が欠けている</td><td>UTMの付いていないリンク、リダイレクトでパラメータが落ちる、短縮URLを経由する</td></tr>
+<tr><td>直接・オフラインからのアクセス</td><td>URLの直接入力、ブックマーク、PDFやWordの資料内のリンク</td></tr>
+<tr><td>広告ブロッカー</td><td>流入元の判定に使うCookieなどがブロックされる</td></tr>
+</table>
+<p>ここで大事なのは、Directが増えた＝指名やリピーターが増えた、とは限らないことです。むしろ<strong>計測で流入元を取りこぼした量が増えた</strong>可能性を先に疑うほうが、判断を誤りにくくなります。</p>
+<div class="highlight-card">
+<p><strong>ポイント：</strong>Directは「行き先の分からない荷物置き場」のようなものです。急に増えたら、置き場に何が新しく入ってきたのかを調べる、という考え方で進めます。</p>
+</div>
+
+<h2 id="causes">Directが急に増える原因7つ</h2>
+<p>当社が計測の点検で、Directが急に増えた相談を受けたときに確認する原因は、次の7つです。複数が重なっていることもあります。</p>
+<table class="cost-table">
+<tr><th>原因</th><th>起きていること</th><th>増え方の特徴</th></tr>
+<tr><td>1. UTMの無いリンクを配った</td><td>メルマガ、LINE公式アカウントの配信、チラシのQRコード、営業資料のPDFなどのリンクにUTMが付いていない</td><td>配信日・配布日に合わせて山ができる</td></tr>
+<tr><td>2. アプリ内ブラウザ・メールアプリ経由が増えた</td><td>アプリによっては、リンク元の情報がブラウザに渡らない</td><td>スマホ、特定のブラウザに偏る</td></tr>
+<tr><td>3. リダイレクトや短縮URLでパラメータが消えた</td><td>URLの変更、httpからhttpsへの転送、短縮URLの経由で、UTMやリファラーが落ちる</td><td>特定のランディングページだけ増える</td></tr>
+<tr><td>4. 広告のリンク設定が変わった</td><td>広告のURLからUTMが外れた、入稿し直したときにパラメータを付け忘れた</td><td>広告のセッションが減り、その分Directが増える</td></tr>
+<tr><td>5. 計測タグ・サイトの変更</td><td>リニューアル、ドメイン変更、予約や決済の外部ページの追加、タグの入れ替え</td><td>変更した日から段差のように増える</td></tr>
+<tr><td>6. botや不審なアクセス</td><td>機械的なアクセスがリファラー無しで届く</td><td>特定の国・地域や、エンゲージメントがほぼ0のセッションに偏る</td></tr>
+<tr><td>7. 本当に指名・再訪が増えた</td><td>展示会、テレビやラジオ、チラシ、口コミなどで社名を知った人が直接来た</td><td>トップページへの流入が増え、問い合わせや回遊も伴う</td></tr>
+</table>
+<p>原因1と3は、Googleのヘルプでも、UTMの付いていないリンクや、リダイレクト・短縮URLによる情報の欠落として説明されています。（出典：<a href="https://support.google.com/analytics/answer/15258820?hl=en" target="_blank" rel="noopener">[GA4] Understand (direct) / (none) traffic｜Analytics Help</a>）原因2のアプリ内ブラウザは、アプリや端末の組み合わせによって挙動が違い、公式に一覧がまとまっているものではありません。当社の点検では、Instagram・LINE・メールアプリからの流入で、Directに入っていると見られる例をよく確認しています。</p>
+<p>原因6のbotについては、<a href="https://lnx.co.jp/column/analytics/ga4-china-bot-traffic-spike/">GA4で中国からのアクセスが急増した原因と対処</a>で、見分け方と除外の方法を詳しく解説しています。</p>
+
+<h2 id="steps">増えた分の出どころを切り分ける確認手順</h2>
+<p>次の順に進めると、多くの場合30分ほどで当たりがつきます。比べる期間は「増える前の同じ長さの期間」と「増えた後の期間」にそろえてください。</p>
+<div class="checklist">
+<p class="checklist__title">確認の順番</p>
+<ul>
+<li><strong>手順1：</strong>「トラフィック獲得」レポートで、セッションのデフォルト チャネル グループをDirectに絞り、日別の推移を見る。<strong>増え始めた日</strong>と、徐々に増えたのか段差のように増えたのかを確かめる</li>
+<li><strong>手順2：</strong>増え始めた日を、社内の予定と照らし合わせる。メルマガ・LINE配信、チラシ配布、広告の入稿し直し、サイトの更新、タグの変更が無かったかを確かめる</li>
+<li><strong>手順3：</strong>データ探索で、Directのセッションを「ランディングページ」別に並べる。トップページ以外の特定のページだけ増えていれば、そのページへのリンクを配った先か、リダイレクトを疑う（原因1・3）</li>
+<li><strong>手順4：</strong>同じくDirectを「デバイス カテゴリ」「ブラウザ」別に見る。スマホの特定のブラウザに偏っていれば、アプリ内ブラウザを疑う（原因2）</li>
+<li><strong>手順5：</strong>「国」「エンゲージメント率」「平均エンゲージメント時間」を見る。特定の国に偏り、エンゲージメントがほとんど無ければbotを疑う（原因6）</li>
+<li><strong>手順6：</strong>広告やSNSなど他のチャネルのセッションが、同じ日に減っていないかを見る。減った分とDirectの増えた分が近ければ、流入元の取りこぼし（原因1〜5）の可能性が高い</li>
+<li><strong>手順7：</strong>Directのセッションからの問い合わせ・購入（キーイベント）が、セッションの増え方に合わせて増えているかを見る。成果も増えていれば、本当に指名や再訪が増えた（原因7）可能性がある</li>
+</ul>
+</div>
+<p>手順6が特に大事です。チャネルの合計がほとんど変わらないのに、広告やSNSが減ってDirectだけが増えているなら、<strong>来ている人の数は変わらず、ラベルの付け方が変わっただけ</strong>です。GA4の流入元の扱いの全体像は、公式ヘルプの説明も参考にしてください。（出典：<a href="https://support.google.com/analytics/answer/11242841?hl=ja" target="_blank" rel="noopener">[GA4] キャンペーンとトラフィック ソース｜アナリティクス ヘルプ</a>）</p>
+
+<h2 id="fix">原因別の直し方</h2>
+<div class="compare-grid">
+<div class="compare-card"><p class="compare-card__label">原因1・4：リンクの情報不足</p><h4>配るリンクに必ずUTMを付ける</h4><ul><li>メルマガ・LINE・QRコード・PDF資料・広告のURLにUTMを付ける</li><li>utm_source・utm_mediumの書き方を社内で1つの表にそろえる</li><li>広告は入稿し直すたびにURLのパラメータを確認する</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">原因3：リダイレクト</p><h4>転送でパラメータが残るか試す</h4><ul><li>UTM付きのURLを実際に開き、転送後のURLにパラメータが残るかを見る</li><li>旧URLからの転送ルール、短縮URLの使用をやめられるか検討する</li><li>転送先を、最終的に表示されるURLへ直接変える</li></ul></div>
+</div>
+<div class="compare-grid">
+<div class="compare-card"><p class="compare-card__label">原因5：サイト・タグの変更</p><h4>別ドメインのページを計測でつなぐ</h4><ul><li>予約・決済・フォームが別ドメインならクロスドメイン測定を設定する</li><li>決済代行などの不要な参照元は「除外する参照のリスト」に入れる</li><li>変更した日の前後で、全ページにタグが入っているかを確かめる</li></ul></div>
+<div class="compare-card"><p class="compare-card__label">原因6：bot</p><h4>判断用のレポートから外す</h4><ul><li>国・地域やエンゲージメントの条件で比較用のセグメントを作る</li><li>サーバー側で防げるものはサーバー側で止める</li><li>過去のデータは消せないので、報告書に注記を残す</li></ul></div>
+</div>
+<p>UTMの付け方と命名のルールは、<a href="https://lnx.co.jp/column/analytics/utm-parameter-guide/">UTMパラメータの使い方｜GA4での確認手順つき</a>で詳しく解説しています。リダイレクトでパラメータやリファラーが落ちることは、Googleのヘルプでも原因の1つとされています。（出典：<a href="https://support.google.com/analytics/answer/15258820?hl=en" target="_blank" rel="noopener">[GA4] Understand (direct) / (none) traffic｜Analytics Help</a>）</p>
+<p>別ドメインの予約システムやカートをまたぐ場合は、クロスドメイン測定を設定すると、同じ人の移動として計測できます。（出典：<a href="https://support.google.com/analytics/answer/10071811?hl=ja" target="_blank" rel="noopener">[GA4] クロスドメイン測定のセットアップ｜アナリティクス ヘルプ</a>）決済代行サービスのように、流入元として数えたくないドメインは「除外する参照」に登録できます。ただし、すべてのページで手動で参照を無視させる設定は、流入元の情報を失うおそれがあるため、ヘルプでも勧められていません。（出典：<a href="https://support.google.com/analytics/answer/10327750?hl=en" target="_blank" rel="noopener">Identify unwanted referrals｜Analytics Help</a>）設定の手順は<a href="https://lnx.co.jp/column/analytics/cross-domain-tracking/">クロスドメイン計測の設定手順｜予約システム・カート・外部フォームをまたいだ成果を取りこぼさない</a>も参考にしてください。</p>
+<p>なお、設定を直しても<strong>過去のデータはDirectのまま</strong>です。直した日をメモしておき、その前後で数字を比べないようにしてください。</p>
+
+<h2 id="ads">広告の成果がDirectに紛れていないか確かめる</h2>
+<p>広告を出している会社で一番困るのは、広告から来た人や、広告経由の問い合わせがDirectに数えられ、<strong>広告の成果が実際より小さく見える</strong>ことです。そのまま予算を判断すると、効いている広告を止めてしまうおそれがあります。</p>
+<p>当社では、次の2つを月に一度並べて確認しています。</p>
+<ul>
+<li><strong>広告の管理画面のクリック数</strong>と、<strong>GA4で広告に分類されたセッション数</strong>の比率。毎月の比率が急に下がった月があれば、その月にUTMや連携の設定が崩れていないかを見ます</li>
+<li><strong>広告の管理画面のコンバージョン数</strong>と、<strong>GA4で広告に分類されたキーイベント数</strong>の比率。同じく急な変化を見ます</li>
+</ul>
+<p>クリック数とセッション数は、もともと定義が違うので一致しません。見るのは数の一致ではなく、<strong>比率の急な変化</strong>です。Google広告は自動タグ設定とGA4とのリンク、Meta広告などはURLのパラメータ欄の設定を、入稿し直したタイミングで確かめる習慣をつけると、取りこぼしを早く見つけられます。広告とGA4の数字がずれる理由そのものは、<a href="https://lnx.co.jp/column/analytics/meta-ads-ga4-gap/">GA4のセッション数・ユーザー数が合わない理由</a>で解説しています。</p>
+<p>Instagram広告などで、アプリ内ブラウザでLPが正しく動かない問題が重なっていることもあります。表示や動作の確認方法は<a href="https://lnx.co.jp/column/lp-improvement/instagram-ads-in-app-browser-lp/">インスタ広告のLPがアプリ内ブラウザで動かない原因</a>にまとめています。</p>
+
+<h2 id="judge">様子を見てよい増え方・すぐ直す増え方</h2>
+<p>Directが全体の何%なら正常という公式の基準はありません。業種やサイトの使われ方で大きく変わるためです。そのうえで、当社が実務で見ている目安は次のとおりです。</p>
+<ul>
+<li><strong>様子を見てよい</strong>：トップページへのDirectが増え、問い合わせや回遊も同じように増えている。展示会や取材、チラシなど、社名を知ってもらう出来事が直前にあった</li>
+<li><strong>配布物を直す</strong>：メルマガやLINEの配信日、チラシの配布日にだけ山ができる。次の配信からUTMを付ければ足ります</li>
+<li><strong>すぐ直す</strong>：広告やSNSのセッションが減った日から、同じくらいDirectが増えている。広告の判断に直接影響するため、リンクの設定やタグを当日中に確認してください</li>
+<li><strong>すぐ直す</strong>：サイトの変更日から段差のように増え、決済・予約の完了がDirectに付いている。クロスドメインや除外する参照の設定が必要です</li>
+<li><strong>判断用のデータから外す</strong>：特定の国に偏り、エンゲージメントがほとんど無い。botとして扱い、比較用のレポートから除きます</li>
+</ul>
+<p>Directとは別に、「Unassigned」が増えている場合は原因が違います。そちらは<a href="https://lnx.co.jp/column/analytics/ga4-unassigned-traffic/">GA4のUnassignedとは｜増える原因6つと直し方</a>で確認してください。</p>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>「Directが増えたのは、ブランドが知られてきたからだ」と受け止めたくなる気持ちはよく分かります。ただ、当社がこれまで点検してきた中では、Directの急な増加は、<strong>リンクの付け方やサイトの変更によって流入元が分からなくなった</strong>ことが原因である場合がほとんどでした。前向きに解釈する前に、増え始めた日とランディングページを確かめるだけで、判断の誤りは大きく減らせます。</p>
+<p>特に広告を出している場合、Directへの取りこぼしは「広告が効いていない」という誤った結論につながります。数字の土台が崩れたまま運用の改善を重ねても、正しい方向には進みません。</p>
+<p>LnXの広告運用代行では、広告の運用に加えて、GA4やコンバージョン計測などの計測環境の構築まで自社で対応しています。広告の成果を正しく判断できる計測から整えたい場合は、ご相談ください。</p>
+<p>※GA4の画面・ディメンション名・仕様は更新されます。設定を変える前に、最新の公式ヘルプもご確認ください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">Web広告運用代行</p>
+<div class="article-cta__title">広告の成果がDirectに埋もれていないか、計測から見直しませんか</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/ad-lp/">広告運用代行の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>GA4のDirectが増えたのは、指名検索やリピーターが増えたからですか？</summary><div class="article-faq__body"><p>そうとは限りません。GA4のDirectは、リファラーもUTMなどのキャンペーン情報も無かった訪問をまとめたものです。UTMの無いリンクやアプリ内ブラウザ、リダイレクトで流入元が分からなくなった訪問も含まれます。問い合わせや回遊も同じように増えているかを見て判断します。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Directが増えた原因を最短で調べるには、どこを見ればよいですか？</summary><div class="article-faq__body"><p>まず日別の推移で増え始めた日を特定し、その日に配信・配布・広告の入稿・サイトの変更が無かったかを確かめます。次にDirectのセッションをランディングページ、デバイス、ブラウザ、国別に分けて見ると、多くの原因は絞り込めます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>LINEやメルマガからの流入がDirectになってしまいます。どうすればよいですか？</summary><div class="article-faq__body"><p>配信するリンクにUTMパラメータを付けてください。utm_sourceにline、utm_mediumにsocialやemailのように、社内で決めた書き方にそろえると、GA4で配信ごとの流入を分けて確認できます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>設定を直せば、過去のDirectも正しい流入元に変わりますか？</summary><div class="article-faq__body"><p>変わりません。直した日以降のデータから反映されます。直した日を記録しておき、その前後で数字を単純に比べないようにしてください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>Directの割合は何%くらいなら正常ですか？</summary><div class="article-faq__body"><p>公式の基準はありません。業種やサイトの使われ方で大きく変わるため、割合そのものより、急な増え方と、ほかのチャネルが同じ日に減っていないかを確認するほうが役に立ちます。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/utm-parameter-guide/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ UTMパラメータの使い方｜GA4での確認手順つき</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/ga4-unassigned-traffic/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GA4のUnassignedとは｜増える原因6つと直し方</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/ga4-china-bot-traffic-spike/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GA4で中国からのアクセスが急増した原因と対処</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#what-direct">GA4のDirectは「参照元が分からない訪問」</a></li><li><a href="#causes">Directが急に増える原因7つ</a></li><li><a href="#steps">増えた分の出どころを切り分ける確認手順</a></li><li><a href="#fix">原因別の直し方</a></li><li><a href="#ads">広告の成果がDirectに紛れていないか確かめる</a></li><li><a href="#judge">様子を見てよい増え方・すぐ直す増え方</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
