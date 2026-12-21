@@ -292,7 +292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav aria-label="目次" class="toc">
 <p class="toc__title">目次</p>
 <ol>
-<li><a href="#not-sum">まず知る：GA4の「合計」は行を足した数ではない</a></li><li><a href="#causes">行の合計と合計値が合わない原因6つ</a></li><li><a href="#direction">「多い」か「少ない」かで原因を絞る</a></li><li><a href="#steps">どの原因かを見分ける確認手順</a></li><li><a href="#fix">原因別の対処と、ずれないレポートの作り方</a></li><li><a href="#judge">どこまでの差なら気にしなくてよいか</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+<li><a href="#not-sum">まず知る：GA4の「合計」は行を足した数ではない</a></li><li><a href="#causes">行の合計と合計値が合わない原因6つ</a></li><li><a href="#direction">「多い」か「少ない」かで原因を絞る</a></li><li><a href="#steps">どの原因かを見分ける確認手順</a></li><li><a href="#fix">原因別の対処と、ずれないレポートの作り方</a></li><li><a href="#judge">どこまでの差なら気にしなくてよいか</a></li><li><a href="#user-metrics">ユーザー数が合わないときの見分け方（総・アクティブ・新規）</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
 </ol>
 </nav>
 
@@ -372,6 +372,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>
 <p>合計値そのものが広告の管理画面やECの売上と合わない場合は、別の問題です。広告やセッションとのずれは<a href="https://lnx.co.jp/column/analytics/meta-ads-ga4-gap/">GA4のセッション数・ユーザー数が合わない理由</a>、売上とのずれは<a href="https://lnx.co.jp/column/analytics/ga4-revenue-mismatch-ec-sales/">GA4の収益がECの売上と合わない原因と確認手順</a>で解説しています。</p>
 
+<h2 id="user-metrics">GA4のユーザー数が合わないときの見分け方（総ユーザー数・アクティブユーザー数・新規ユーザー数）</h2>
+<p>行の足し算をしていないのにユーザー数が合わないときは、<strong>別の種類のユーザー数を比べている</strong>可能性があります。GA4のユーザー数は1つではなく、数える条件が違う指標がいくつかあります。Googleのヘルプの定義に沿って整理すると、次のとおりです。</p>
+<table class="cost-table">
+<tr><th>指標</th><th>数えている人</th><th>ほかの指標とのずれ方</th></tr>
+<tr><td>総ユーザー数</td><td>期間中に、何らかのイベントを1回でも記録した人</td><td>すぐに離れた人も入るため、3つの中でいちばん多くなりやすい</td></tr>
+<tr><td>アクティブユーザー数</td><td>期間中に、サイトやアプリを実際に使ったとみなされた人（エンゲージのあったセッションがある人など）</td><td>総ユーザー数より少なくなりやすい。レポートで単に「ユーザー」と出ているときは、通常こちら</td></tr>
+<tr><td>新規ユーザー数</td><td>期間中に、初回訪問（first_visit）または初回起動（first_open）のイベントを記録した人</td><td>過去に来たことのある人は入らない。Cookieを消した人や別の端末で来た人は、もう一度新規として数えられることがある</td></tr>
+</table>
+<p>（出典：<a href="https://support.google.com/analytics/answer/12253918?hl=en" target="_blank" rel="noopener">[GA4] Understand user metrics｜Analytics Help</a>。右の列は定義をもとにした当社の整理です）</p>
+<p>合わない2つの数字を見つけたら、次の順に確かめてください。</p>
+<ol>
+<li><strong>指標の名前をそろえる：</strong>片方が「総ユーザー数」、もう片方が「アクティブユーザー数」になっていないかを見ます。データ探索やLooker Studioでは、作るときに選んだ指標がそのまま使われます</li>
+<li><strong>期間をそろえる：</strong>ユーザー数は期間の中で重複を除いた人数です。同じ月でも、日別や週別の数字を足した値とは一致しません</li>
+<li><strong>絞り込みをそろえる：</strong>比較・フィルタ・国や端末の条件が片方だけにかかっていないかを見ます</li>
+<li><strong>新規とリピーターを足していないか：</strong>同じ期間に初めて来て、もう一度来た人は、両方に入ることがあります。足した数は全体のユーザー数と一致しないことがあります</li>
+</ol>
+<div class="highlight-card">
+<p><strong>報告書で使うとき：</strong>「ユーザー数」とだけ書かず、「アクティブユーザー数」のように指標の名前まで書いておくと、前任者や代理店の数字と比べるときに迷いません。広告の管理画面の数字と合わない場合は、<a href="https://lnx.co.jp/column/analytics/meta-ads-ga4-gap/">GA4のセッション数・ユーザー数が合わない理由</a>を確かめてください。</p>
+</div>
+
 <h2 id="lnx-view">LnXの見解</h2>
 <p>「GA4の合計が合わない」という相談の多くは、計測の不具合ではなく、<strong>ユーザー数を足し算してしまっている</strong>ことが原因です。数字が間違っていると思い込んでタグを触ると、かえって本当の不具合を作ってしまうことがあります。まずは指標の種類と、多いか少ないかを確かめるだけで、直すべきかどうかの大半は判断できます。</p>
 <p>一方で、件数の指標で行が少なく出ている場合は、(other)や(not set)の裏に、イベントの設計やURLの整理の問題が隠れていることがあります。広告の成果をチャネル別に見る表でこれが起きていると、予算の判断を誤る原因になります。</p>
@@ -416,7 +436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="sidebar-card sidebar-toc">
 <p class="sidebar-card__title">目次</p>
 <ol>
-<li><a href="#not-sum">まず知る：GA4の「合計」は行を足した数ではない</a></li><li><a href="#causes">行の合計と合計値が合わない原因6つ</a></li><li><a href="#direction">「多い」か「少ない」かで原因を絞る</a></li><li><a href="#steps">どの原因かを見分ける確認手順</a></li><li><a href="#fix">原因別の対処と、ずれないレポートの作り方</a></li><li><a href="#judge">どこまでの差なら気にしなくてよいか</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+<li><a href="#not-sum">まず知る：GA4の「合計」は行を足した数ではない</a></li><li><a href="#causes">行の合計と合計値が合わない原因6つ</a></li><li><a href="#direction">「多い」か「少ない」かで原因を絞る</a></li><li><a href="#steps">どの原因かを見分ける確認手順</a></li><li><a href="#fix">原因別の対処と、ずれないレポートの作り方</a></li><li><a href="#judge">どこまでの差なら気にしなくてよいか</a></li><li><a href="#user-metrics">ユーザー数が合わないときの見分け方（総・アクティブ・新規）</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
 </ol>
 </div>
 </aside>
