@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8"/>
+<title>リダイレクト エラーの原因と直し方｜Search Console | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/seo/redirect-error-search-console/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="リダイレクト エラーの原因と直し方｜Search Console | LnX合同会社"/>
+<meta property="og:description" content="Search Console（サーチコンソール）の「リダイレクト エラー」の原因と直し方。ループ・長すぎるチェーン・URLの最大長超過・不正なURLの4つを、転送の並び方から見分ける早見表、確認コマンド、WordPressやCDNの設定の直し方、修正を検証の使い方まで解説します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/seo/redirect-error-search-console/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="リダイレクト エラーの原因と直し方｜Search Console | LnX合同会社"/>
+<meta name="twitter:description" content="Search Console（サーチコンソール）の「リダイレクト エラー」の原因と直し方。ループ・長すぎるチェーン・URLの最大長超過・不正なURLの4つを、転送の並び方から見分ける早見表、確認コマンド、WordPressやCDNの設定の直し方、修正を検証の使い方まで解説します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="Search Console（サーチコンソール）の「リダイレクト エラー」の原因と直し方。ループ・長すぎるチェーン・URLの最大長超過・不正なURLの4つを、転送の並び方から見分ける早見表、確認コマンド、WordPressやCDNの設定の直し方、修正を検証の使い方まで解説します。" name="description"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "リダイレクト エラーの原因と直し方｜Search Console",
+  "description": "Search Console（サーチコンソール）の「リダイレクト エラー」の原因と直し方。ループ・長すぎるチェーン・URLの最大長超過・不正なURLの4つを、転送の並び方から見分ける早見表、確認コマンド、WordPressやCDNの設定の直し方、修正を検証の使い方まで解説します。",
+  "url": "https://lnx.co.jp/column/seo/redirect-error-search-console/",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/seo/redirect-error-search-console/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SEO/AIO",
+      "item": "https://lnx.co.jp/column/seo/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "リダイレクト エラーの原因と直し方｜Search Console",
+      "item": "https://lnx.co.jp/column/seo/redirect-error-search-console/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "「リダイレクト エラー」は放置しても大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "検索に出したいページなら、放置せずに直してください。Googleが最終的なページに着けず、そのURLからは登録が進みません。使っていない古いURLやログイン画面だけに出ている場合は、急ぐ必要はありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "転送は何回までなら問題ありませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Googleのクローラーは、初期設定で最大10回まで転送をたどります。ただし、回数が増えるほど表示が遅くなり、設定の管理も難しくなります。元のURLから最終的なURLへ、1回で転送する形を基本にしてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「ページにリダイレクトがあります」との違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「ページにリダイレクトがあります」は、転送が正常に働いているURLの表示です。「リダイレクト エラー」は、ループやチェーンなどで転送が途中で失敗している表示です。直すべきなのは後者です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "直したのに、エラーの件数が減りません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "レポートは、Googleが前回クロールした時点の結果です。URL検査の公開URLテストで問題がなければ、「修正を検証」を押して待ちます。検証は通常2週間ほどですが、長くかかることもあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WordPressでリダイレクトのループが起きたら、どこを見ますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「WordPress アドレス」と「サイトアドレス」が、サーバーの転送の向きと合っているかを最初に見ます。次に転送用プラグインの登録内容、最後にCDNの暗号化の設定を確認します。管理画面に入れない場合は、サーバー会社か制作会社に相談してください。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/seo/">SEO/AIO</a>
+<span class="sep">/</span>
+<span class="cur">リダイレクト エラーの原因と直し方｜Search Console</span>
+</nav>
+<p class="article-hero__kicker"><span></span>SEO/AIO</p>
+<h1 class="article-hero__title">リダイレクト エラーの<br/>原因と直し方｜Search Console</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-23">2026年12月23日</time>
+<span class="article-hero__tag">SEO/AIO</span><span class="article-hero__tag">Search Console</span><span class="article-hero__tag">リダイレクト</span>
+</div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>「リダイレクト エラー」が出る4つの原因</li><li>転送の並び方から、原因の場所を絞る方法</li><li>.htaccess・WordPress・CDNでの直し方</li><li>ブラウザでは開けるのにエラーが出るときの確かめ方</li>
+</ul>
+</div>
+<p>Search Consoleの「ページのインデックス登録」に「リダイレクト エラー」と出ている。ブラウザでは普通に開けるページもあり、どこを直せばよいのか分からない。この記事では、原因の種類、確かめる手順、原因の場所ごとの直し方を順番に整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>「リダイレクト エラー」は、<strong>Googleが転送をたどったものの、最後のページに着けなかった状態</strong>です。原因は、転送のループ、長すぎるチェーン、URLが長くなりすぎた、転送先のURLが不正か空、の4つです。まず、エラーのURLから転送を1つずつ書き出してください。同じURLが2回出てくればループです。直し方の基本は、<strong>元のURLから最終的なURLへ1回で転送する</strong>ことです。「ページにリダイレクトがあります」とは違い、検索に出したいページなら放置せずに直します。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#what">「リダイレクト エラー」は、転送が最後までつながっていない状態</a></li><li><a href="#cause">4つの原因と、起きやすい場面</a></li><li><a href="#check">自分で確かめる手順</a></li><li><a href="#pattern">転送の並び方から、原因の場所を絞る早見表</a></li><li><a href="#fix">原因の場所ごとの直し方</a></li><li><a href="#browser">ブラウザでは開けるのにエラーが出るとき</a></li><li><a href="#validate">直したあとの確認と「修正を検証」</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="what">「リダイレクト エラー」は、転送が最後までつながっていない状態</h2>
+<p>ページを開くと別のURLへ自動で移る仕組みを、リダイレクト（転送）と呼びます。Googleは転送をたどり、最終的に着いたページの内容を処理します。途中の転送元に書かれた内容は使いません（出典：<a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes?hl=ja" target="_blank" rel="noopener">HTTP ステータス コードが Google のクローラーに及ぼす影響｜Google</a>）。</p>
+<p>「リダイレクト エラー」は、この<strong>最終的なページに着けなかった</strong>ときに表示されます。着く先が無いので、そのURLからは何も登録されません。名前の似た表示との違いは次のとおりです。</p>
+<table class="compare-table">
+<thead><tr><th>表示</th><th>転送の状態</th><th>対処</th></tr></thead>
+<tbody>
+<tr><td>リダイレクト エラー</td><td>途中で失敗している</td><td>検索に出したいページなら直す</td></tr>
+<tr><td>ページにリダイレクトがあります</td><td>正常に別のURLへ移っている</td><td>意図した転送なら不要</td></tr>
+<tr><td>見つかりませんでした（404）</td><td>転送の問題ではなく、ページが無い</td><td>必要なページなら復旧か転送</td></tr>
+</tbody>
+</table>
+<p>エラーのないほうの表示が気になっている場合は、<a href="https://lnx.co.jp/column/seo/page-with-redirect-search-console/">「ページにリダイレクトがあります」の意味と対処</a>をご覧ください。</p>
+
+<h2 id="cause">4つの原因と、起きやすい場面</h2>
+<p>Search Consoleのヘルプは、原因を4つ挙げています（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。それぞれ、当社の点検で見かける場面とあわせて整理します。</p>
+<h3>1. リダイレクト ループが発生している</h3>
+<p>AからBへ、BからAへと転送が回り続ける状態です。https化、wwwの有無の統一、CDNの導入、WordPressの引っ越しの直後によく起きます。サーバーとCMSの両方に転送の設定があり、向きが逆になっているのが典型です。</p>
+<h3>2. リダイレクト チェーンが長すぎる</h3>
+<p>A→B→C→Dのように、転送が何回も続く状態です。Googleのクローラーがたどる転送は、初期設定で最大10回です（出典：<a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes?hl=ja" target="_blank" rel="noopener">HTTP ステータス コードが Google のクローラーに及ぼす影響｜Google</a>）。通常の設定で10回を超えることは多くありません。リニューアルのたびに古い転送へ新しい転送を継ぎ足していると、近づいていきます。</p>
+<h3>3. 転送先のURLが、最大長を超えた</h3>
+<p>転送のたびに文字が付け足され、URLが伸び続ける状態です。「?lang=ja」のようなパラメータが何度も付く、「/ja/ja/ja/」のようにフォルダーが重なる、といった形で現れます。実態はループに近いものです。</p>
+<h3>4. 途中に、不正なURLか空のURLがある</h3>
+<p>転送先の欄が空になっている、「https//」のように記号が抜けている、変数の値が入らないまま出力されている、といった状態です。転送用プラグインへの一括登録や、表計算ソフトから対応表を貼り付けたときに起こりがちです。</p>
+
+<h2 id="check">自分で確かめる手順</h2>
+<ol>
+<li><strong>対象のURLを書き出す：</strong>Search Consoleの「インデックス作成」→「ページ」で「リダイレクト エラー」を開きます。例として出ているURLと、前回のクロール日を控えます。</li>
+<li><strong>今も起きているか確かめる：</strong>URL検査にURLを入れ、「公開URLをテスト」を押します。ここで問題が出なければ、すでに直っている可能性があります。</li>
+<li><strong>転送を1つずつたどる：</strong>下のコマンドか、転送の経路を表示するチェックツールで、途中のURLをすべて書き出します。</li>
+<li><strong>最後の応答を見る：</strong>最後が「200」なら着いています。同じURLが繰り返し出る場合はループです。</li>
+<li><strong>ほかのページでも試す：</strong>トップ、記事、カテゴリの3種類で同じことをします。全部で起きるならサーバー側、一部だけなら個別の転送設定が疑わしくなります。</li>
+</ol>
+<p>WindowsのコマンドプロンプトやMacのターミナルでは、次の1行で転送の流れを見られます。URLは自社のものに置き換えてください。</p>
+<pre style="background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px">curl -sIL https://example.com/old-page</pre>
+<p>結果のうち、見るのは「HTTP/」で始まる行（応答の番号）と「location:」の行（次の転送先）だけです。たとえば、次のように並んでいればループです。</p>
+<pre style="background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px">HTTP/2 301
+location: https://www.example.com/old-page
+HTTP/2 301
+location: https://example.com/old-page
+HTTP/2 301
+location: https://www.example.com/old-page
+（以下、同じ2つが続く）</pre>
+<p>Search Consoleのヘルプでは、Lighthouseなどのデバッグ用のツールで転送の詳細を調べるよう案内しています（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。コマンドに慣れていなければ、ブラウザの開発者ツールの「ネットワーク」タブで「ログを保持」にチェックを入れて開く方法でも同じ流れを追えます。</p>
+
+<h2 id="pattern">転送の並び方から、原因の場所を絞る早見表</h2>
+<p>書き出したURLの並びを、次の表と見比べてください。どこを直すかの見当がつきます。</p>
+<table class="compare-table">
+<thead><tr><th>転送の並び方</th><th>種類</th><th>最初に見る場所</th></tr></thead>
+<tbody>
+<tr><td>http → https → http → …</td><td>ループ</td><td>CDNの暗号化の設定、サーバーのhttps転送</td></tr>
+<tr><td>wwwあり → wwwなし → wwwあり → …</td><td>ループ</td><td>サーバーの設定と、CMSのサイトURL</td></tr>
+<tr><td>/page → /page/ → /page → …</td><td>ループ</td><td>末尾スラッシュをそろえる設定の重複</td></tr>
+<tr><td>同じURL → 同じURL → …</td><td>ループ</td><td>転送元と転送先に同じURLを登録していないか</td></tr>
+<tr><td>http → https → www → 旧URL → 新URL</td><td>チェーン</td><td>段階ごとに分かれた転送を1回にまとめる</td></tr>
+<tr><td>?a=1 → ?a=1&amp;a=1 → …</td><td>最大長の超過</td><td>言語の切り替えや計測用のプログラム</td></tr>
+<tr><td>転送先が空、または形がおかしい</td><td>不正なURL</td><td>転送用プラグインの登録内容、対応表</td></tr>
+</tbody>
+</table>
+<p>4つ目の「自分自身への転送」は、大文字と小文字の違いや、日本語のURLの表記の違いが原因のこともあります。見た目が同じでも、転送の設定では別のURLとして扱われている場合があります。</p>
+
+<h2 id="fix">原因の場所ごとの直し方</h2>
+<p>作業の前に、設定ファイルとデータベースのバックアップを取ってください。転送の設定を誤ると、サイト全体が開けなくなることがあります。</p>
+<h3>サーバー（.htaccess）：1回で最終URLへ送る</h3>
+<p>https化とwwwの統一を別々に書いていると、転送が2回になります。1つにまとめると、どの形で来ても1回で着きます。次は、Apacheで「https・wwwあり」にそろえる例です。</p>
+<pre style="background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px">RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.example\.com$ [NC]
+RewriteRule ^(.*)$ https://www.example.com/$1 [R=301,L]</pre>
+<p>CDNやロードバランサーを通すサイトでは、この書き方が合わないことがあります。サーバーから見ると常にhttpで届くため、毎回httpsへ転送してしまい、ループになるからです。その場合は、転送する場所をCDN側かサーバー側のどちらか1つに決めます。</p>
+<h3>CDN：暗号化の設定とサーバーの転送をそろえる</h3>
+<p>Cloudflareの場合、暗号化モードが「フレキシブル」だと、Cloudflareからサーバーへはhttpで通信します。サーバー側にhttpsへの転送があると、ループが起きます。公式の対処は、サーバー側のhttps転送を外すか、サーバーに証明書を入れて「フル」以上のモードに変えることです（出典：<a href="https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/" target="_blank" rel="noopener">ERR_TOO_MANY_REDIRECTS（英語）｜Cloudflare Docs</a>）。</p>
+<h3>WordPress：2つのアドレスとプラグインを見直す</h3>
+<p>「設定」→「一般」の「WordPress アドレス」と「サイトアドレス」を確認します。httpとhttps、wwwの有無が、サーバーの転送の向きと食い違っていないかを見ます。wp-config.phpに「WP_HOME」「WP_SITEURL」が書かれていると、管理画面からは変更できません（出典：<a href="https://ja.wordpress.org/support/article/changing-the-site-url/" target="_blank" rel="noopener">サイト URL の変更｜WordPress.org 日本語</a>）。その場合はファイル側を直します。</p>
+<p>転送用のプラグインを使っている場合は、エラーのURLを検索し、転送元と転送先が互いに向き合っている登録を探します。プラグインとサーバーの両方に同じ転送があるときは、片方に寄せます。</p>
+<h3>古い転送：継ぎ足さずに書き換える</h3>
+<p>過去のリニューアルで「A→B」、今回「B→C」と設定したなら、「A→C」に書き換えます。恒久的な移転には301か308を使います。Googleはこれを、転送先を正規のURLとする信号として扱います（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=ja" target="_blank" rel="noopener">リダイレクトと Google 検索｜Google 検索セントラル</a>）。あわせて、サイトマップと内部リンクも最終的なURLに直します。</p>
+<div class="highlight-card highlight-card--warning">
+<p><strong>避けたい直し方：</strong>エラーを消すために、旧URLをすべてトップページへ転送する方法は勧めません。読者が探していた内容に着けなくなります。対応する新しいページがある場合はそこへ、無い場合は404で「ページがない」と正しく返します。</p>
+</div>
+
+<h2 id="browser">ブラウザでは開けるのにエラーが出るとき</h2>
+<p>「自分のブラウザでは普通に見られるのに、エラーが消えない」という場合は、次の順に確かめます。</p>
+<ul>
+<li><strong>すでに直っている：</strong>レポートは、Googleが前回クロールした時点の結果です。前回のクロール日が修正より前なら、再クロールを待ちます。</li>
+<li><strong>ブラウザが以前の状態を覚えている：</strong>Cookieや過去の転送が残っていると、初めて来た人と違う動きになります。シークレットウィンドウで開き直します。</li>
+<li><strong>Cookieがないと先に進めない：</strong>年齢確認や言語の選択で、Cookieが付くまで同じページに戻す作りになっていると、Cookieを保持しないアクセスではループになります。</li>
+<li><strong>国や端末で転送先を変えている：</strong>スマホ用URLへの振り分けや、海外からのアクセスの転送が原因のことがあります。スマホ表示と、海外の拠点から調べられるツールでも試します。</li>
+<li><strong>セキュリティの機能が割り込んでいる：</strong>機械的なアクセスを確認用のページへ転送する設定が、Googleのアクセスにも働いている可能性があります。</li>
+</ul>
+<p>見分けるには、URL検査の「公開URLをテスト」が確実です。ブラウザで問題がなく、テストで失敗するなら、<strong>アクセスする相手によって動きが変わる設定</strong>を疑います。</p>
+
+<h2 id="validate">直したあとの確認と「修正を検証」</h2>
+<ol>
+<li>もう一度コマンドかツールで転送をたどり、1回で「200」に着くことを確かめます。</li>
+<li>URL検査の「公開URLをテスト」で、代表的なURLを数件確認します。</li>
+<li>重要なページは、最終的なURLのほうで「インデックス登録をリクエスト」を押します。</li>
+<li>すべて直してから、「リダイレクト エラー」の詳細画面で「修正を検証」を押します。</li>
+</ol>
+<p>検証は通常2週間ほどで終わりますが、それより長くかかることもあります。合格か不合格が出るまでは、もう一度押さないよう案内されています（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。一部だけ直した状態で押すと、残ったURLで不合格になります。</p>
+<p>直した旧URLは、「登録済み」にはなりません。正しく転送されるようになると、「ページにリダイレクトがあります」へ移ります。これは正常な動きです。<strong>転送先の新しいURLが登録されているか</strong>を成果として見てください。</p>
+
+<h2 id="judge">それでも解決しないときの判断の目安</h2>
+<ul>
+<li><strong>全ページで起きている：</strong>検索流入に直結するため、最優先で対応します。直前に変えた設定（証明書、CDN、サイトURL）を戻せるなら、いったん戻してから原因を探します。</li>
+<li><strong>検索に出す必要のないURLだけに出ている：</strong>ログイン画面や、使っていない古いURLだけなら、急ぐ必要はありません。内部リンクやサイトマップに残っていれば外します。</li>
+<li><strong>設定の場所が分からない：</strong>転送は、ドメイン会社、CDN、サーバー、CMS、プラグイン、ページ内のプログラムのどこにでも書けます。上から順に、設定の有無を一覧にします。</li>
+<li><strong>サーバーやCDNに触れない：</strong>制作会社やサーバー会社に、エラーのURL、転送を書き出した結果、起き始めた時期の3点を渡します。「直してください」だけより早く進みます。</li>
+<li><strong>リニューアル後に問い合わせも減った：</strong>転送以外の原因も重なっている場合があります。<a href="https://lnx.co.jp/column/web-marketing/website-renewal-inquiries-dropped/">HPリニューアル後に問い合わせが減った原因</a>もあわせて確認してください。</li>
+</ul>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>リダイレクト エラーは、文章や内容の良し悪しとは関係なく、ページが検索から消える原因になります。一方で、原因の場所さえ分かれば、設定を1か所直すだけで片づくことも多い問題です。時間がかかるのは、直す作業よりも「どこに転送の設定があるか」を探すところです。</p>
+<p>そこで当社では、<strong>転送の設定を書く場所を1つに決め、旧URLと新URLの対応表を残す</strong>ことを勧めています。担当者や制作会社が替わっても、継ぎ足しによるチェーンやループを防げます。サイトの公開やCDNの変更をした日は、トップ、主要なサービスページ、記事の3種類で転送を確かめるだけでも、大きな事故は避けられます。</p>
+<p>LnXは、SEO・AIO対策とオウンドメディアの運用代行で、記事の企画・入稿に加えて、Search Consoleでのインデックス状況の確認や、サイトマップ・内部リンクの整備まで含めて支援しています。</p>
+<p>※Search Consoleや各サービスの画面・名称は更新されることがあります。この記事は2026年12月23日時点の情報です。作業の前に、最新の公式情報も確認してください。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">SEO・AIO対策／オウンドメディア運用代行</p>
+<div class="article-cta__title">検索とAIに正しく読まれるサイトの土台づくりから支援します</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/aio-lp/">SEO・AIO対策の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>「リダイレクト エラー」は放置しても大丈夫ですか？</summary><div class="article-faq__body"><p>検索に出したいページなら、放置せずに直してください。Googleが最終的なページに着けず、そのURLからは登録が進みません。使っていない古いURLやログイン画面だけに出ている場合は、急ぐ必要はありません。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>転送は何回までなら問題ありませんか？</summary><div class="article-faq__body"><p>Googleのクローラーは、初期設定で最大10回まで転送をたどります。ただし、回数が増えるほど表示が遅くなり、設定の管理も難しくなります。元のURLから最終的なURLへ、1回で転送する形を基本にしてください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>「ページにリダイレクトがあります」との違いは何ですか？</summary><div class="article-faq__body"><p>「ページにリダイレクトがあります」は、転送が正常に働いているURLの表示です。「リダイレクト エラー」は、ループやチェーンなどで転送が途中で失敗している表示です。直すべきなのは後者です。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>直したのに、エラーの件数が減りません。</summary><div class="article-faq__body"><p>レポートは、Googleが前回クロールした時点の結果です。URL検査の公開URLテストで問題がなければ、「修正を検証」を押して待ちます。検証は通常2週間ほどですが、長くかかることもあります。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>WordPressでリダイレクトのループが起きたら、どこを見ますか？</summary><div class="article-faq__body"><p>「WordPress アドレス」と「サイトアドレス」が、サーバーの転送の向きと合っているかを最初に見ます。次に転送用プラグインの登録内容、最後にCDNの暗号化の設定を確認します。管理画面に入れない場合は、サーバー会社か制作会社に相談してください。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/page-with-redirect-search-console/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ 「ページにリダイレクトがあります」の意味と対処</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/soft-404-search-console-fix/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ ソフト404の原因と対処｜Search Consoleでの直し方</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/web-marketing/website-renewal-inquiries-dropped/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ HPリニューアル後に問い合わせが減った原因</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#what">「リダイレクト エラー」は、転送が最後までつながっていない状態</a></li><li><a href="#cause">4つの原因と、起きやすい場面</a></li><li><a href="#check">自分で確かめる手順</a></li><li><a href="#pattern">転送の並び方から、原因の場所を絞る早見表</a></li><li><a href="#fix">原因の場所ごとの直し方</a></li><li><a href="#browser">ブラウザでは開けるのにエラーが出るとき</a></li><li><a href="#validate">直したあとの確認と「修正を検証」</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
