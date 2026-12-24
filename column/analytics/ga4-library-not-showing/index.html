@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8"/>
+<title>GA4のライブラリが表示されない原因と対処 | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/analytics/ga4-library-not-showing/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="GA4のライブラリが表示されない原因と対処 | LnX合同会社"/>
+<meta property="og:description" content="GA4の左メニューに「ライブラリ」が表示されないときの原因と対処。編集者以上の権限が必要という条件、自分の権限の確かめ方、管理者や代理店への依頼文の例、閲覧者のままでできる代わりの方法、ライブラリから集客やSearch Consoleのレポートを公開する手順と注意点を、公式ヘルプをもとに解説します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/analytics/ga4-library-not-showing/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="GA4のライブラリが表示されない原因と対処 | LnX合同会社"/>
+<meta name="twitter:description" content="GA4の左メニューに「ライブラリ」が表示されないときの原因と対処。編集者以上の権限が必要という条件、自分の権限の確かめ方、管理者や代理店への依頼文の例、閲覧者のままでできる代わりの方法、ライブラリから集客やSearch Consoleのレポートを公開する手順と注意点を、公式ヘルプをもとに解説します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="GA4の左メニューに「ライブラリ」が表示されないときの原因と対処。編集者以上の権限が必要という条件、自分の権限の確かめ方、管理者や代理店への依頼文の例、閲覧者のままでできる代わりの方法、ライブラリから集客やSearch Consoleのレポートを公開する手順と注意点を、公式ヘルプをもとに解説します。" name="description"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GA4のライブラリが表示されない原因と対処",
+  "description": "GA4の左メニューに「ライブラリ」が表示されないときの原因と対処。編集者以上の権限が必要という条件、自分の権限の確かめ方、管理者や代理店への依頼文の例、閲覧者のままでできる代わりの方法、ライブラリから集客やSearch Consoleのレポートを公開する手順と注意点を、公式ヘルプをもとに解説します。",
+  "url": "https://lnx.co.jp/column/analytics/ga4-library-not-showing/",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/analytics/ga4-library-not-showing/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "計測・GA4",
+      "item": "https://lnx.co.jp/column/analytics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "GA4のライブラリが表示されない原因と対処",
+      "item": "https://lnx.co.jp/column/analytics/ga4-library-not-showing/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "GA4のライブラリはどこにありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "左メニューの［レポート］を開いたときの、一番下にあります。ホーム、探索、広告の画面を開いているときには表示されません。［レポート］を開いても無い場合は、編集者以上の役割が付いていない可能性が高いです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "閲覧者のままで、ライブラリを使う方法はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ありません。コレクションの作成・編集・公開には、管理者か編集者の役割が必要です。見たいレポートが決まっているなら、編集者以上の人に一度だけ公開してもらえば、閲覧者の左メニューにも表示されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自分で作ったGA4なのに、ライブラリが出ません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "別のGoogleアカウントでログインしていないかを確かめてください。役割はメールアドレスごとに付くため、作成したときと違うアカウントで開くと、ライブラリが出ないことがあります。あわせて、開いているプロパティが目的のものかも確認します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ライブラリでレポートを開いたら、ダウンロードできません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ライブラリから開くと、レポートは編集用の画面で表示されます。公式ヘルプでは、この状態では共有やダウンロードができないと説明されています。左メニューの［レポート］から同じレポートを開き直すと、書き出せます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "コレクションを非公開にすると、データは消えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "左メニューに出るかどうかが変わるだけで、計測したデータを消す操作ではありません。ただし、プロパティを使う全員のメニューから消えるので、見ている人がいないかを先に確認してください。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/analytics/">計測・GA4</a>
+<span class="sep">/</span>
+<span class="cur">GA4のライブラリが表示されない原因と対処</span>
+</nav>
+<p class="article-hero__kicker"><span></span>計測・GA4</p>
+<h1 class="article-hero__title">GA4のライブラリが<br/>表示されない原因と対処</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-24">2026年12月24日</time>
+<span class="article-hero__tag">GA4</span><span class="article-hero__tag">計測</span><span class="article-hero__tag">権限</span></div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>GA4のライブラリが表示されない原因と、症状ごとの見分け方</li><li>自分の権限を確かめる手順と、管理者・代理店への依頼文の例</li><li>編集者になれないときに、閲覧者のままでできること</li><li>ライブラリが出たあとに、必要なレポートを公開する手順と注意点</li>
+</ul>
+</div>
+<p>「左下のライブラリから、ライフサイクルを公開してください」。解説記事のとおりに進めようとしたのに、自分のGA4にはその「ライブラリ」が見当たらない。集客のレポートを見たいだけなのに、入口で止まってしまう。GA4でよくあるつまずきです。この記事では、ライブラリが出ない原因の見分け方と、権限をもらう方法、もらえないときの代わりの方法までを順に整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>GA4の「ライブラリ」が表示されない一番の原因は、<strong>権限の不足</strong>です。ライブラリを使うには、そのプロパティの「編集者」か「管理者」の役割が必要で、閲覧者・アナリスト・マーケティング担当者では使えません。画面の不具合ではないので、再読み込みを繰り返しても出てきません。プロパティの管理者に編集者の役割を付けてもらうか、必要なレポートを代わりに公開してもらってください。編集者以上なのに出ない場合は、別のプロパティを開いているか、左メニューで［レポート］以外の画面を見ている可能性があります。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#symptom">まず「何が出ないのか」を分ける</a></li><li><a href="#causes">GA4のライブラリが表示されない5つの原因</a></li><li><a href="#check">自分の権限を確かめる手順</a></li><li><a href="#fix">編集者の役割を付けてもらう方法と依頼文の例</a></li><li><a href="#viewer">編集者になれないとき、閲覧者のままでできること</a></li><li><a href="#publish">ライブラリが出たら：レポートを公開する手順と注意点</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="symptom">まず「何が出ないのか」を分ける</h2>
+<p>「ライブラリ」は、左側のメニューに並べるレポートを管理する場所です。<strong>［レポート］を開いたときの、左メニューの一番下</strong>にあります（出典：<a href="https://support.google.com/analytics/answer/10460557?hl=ja" target="_blank" rel="noopener">[GA4] レポート ナビゲーションをカスタマイズする｜アナリティクス ヘルプ</a>）。ホームや［探索］、［広告］の画面を開いているときには見えません。</p>
+<p>「ライブラリが出ない」という悩みには、実は別の症状が混ざっています。次の表で、自分の状態を選んでください。</p>
+<table class="compare-table">
+<tr><th>症状</th><th>主な原因</th><th>対処</th></tr>
+<tr><td>左メニューの一番下に「ライブラリ」が無い</td><td>編集者以上の権限が無い、別のプロパティや画面を見ている</td><td>権限とプロパティを確かめる</td></tr>
+<tr><td>ライブラリは開けるが、レポートの一覧しか無い</td><td>閲覧の権限だけになっている</td><td>編集者の役割を依頼する</td></tr>
+<tr><td>ライブラリはあるが、左メニューに「集客」などが無い</td><td>コレクションが公開されていない</td><td>ライブラリから公開する</td></tr>
+<tr><td>作ったレポートが左メニューに出ない</td><td>コレクションに入れていない、または未公開</td><td>コレクションに追加して公開する</td></tr>
+</table>
+
+<h2 id="causes">GA4のライブラリが表示されない5つの原因</h2>
+<h3>1. 役割が「閲覧者」など、編集者より下になっている</h3>
+<p>まず疑うのがこの原因です。公式ヘルプには、<strong>編集権限がない場合、［ライブラリ］は表示されない</strong>と書かれています（出典：<a href="https://support.google.com/analytics/answer/10460557?hl=ja" target="_blank" rel="noopener">[GA4] レポート ナビゲーションをカスタマイズする｜アナリティクス ヘルプ</a>）。ライフサイクル コレクションのヘルプでも、［ライブラリ］が表示されないのは、メニューを変更する権限がないことを意味すると説明されています（出典：<a href="https://support.google.com/analytics/answer/12924233?hl=ja" target="_blank" rel="noopener">ライフサイクル コレクション｜アナリティクス ヘルプ</a>）。</p>
+<p>代理店や制作会社にGA4を作ってもらった会社では、自社の担当者に閲覧者の役割だけが付いていることがあります。自社のサイトのデータでも、役割が閲覧者ならライブラリは使えません。</p>
+<h3>2. ライブラリは開けるが、レポートの一覧しか出ない</h3>
+<p>同じヘルプには、［ライブラリ］に［レポート］の一覧だけが表示される場合は、そのプロパティに対して閲覧権限のみがある状態だ、という説明もあります（出典：<a href="https://support.google.com/analytics/answer/10460557?hl=ja" target="_blank" rel="noopener">[GA4] レポート ナビゲーションをカスタマイズする｜アナリティクス ヘルプ</a>）。つまり、<strong>メニューごと消えている場合も、開けるのに中身が足りない場合も、行き着く原因は同じ</strong>です。どちらの場合も、管理者に編集者の役割を頼みます。</p>
+<h3>3. 別のGoogleアカウントでログインしている</h3>
+<p>GA4の役割は、Googleアカウント（メールアドレス）ごとに付きます。個人用と会社用のアカウントを使い分けている人は、権限の無いほうで開いていないかを、画面右上のアイコンで確かめてください。「自分で作ったGA4なのに出ない」というときは、これが有力です。</p>
+<h3>4. 別のプロパティを開いている</h3>
+<p>役割は、アカウント単位でもプロパティ単位でも付けられます。アカウントに付いた役割は、その下のプロパティにも引き継がれます（出典：<a href="https://support.google.com/analytics/answer/9305587?hl=ja" target="_blank" rel="noopener">アクセス権とデータ制限の管理｜アナリティクス ヘルプ</a>）。逆に、1つのプロパティにだけ編集者が付いている場合、ほかのプロパティではライブラリが出ません。本番用とテスト用など、似た名前のプロパティが並んでいるときは要注意です。</p>
+<h3>5. 画面の表示の問題</h3>
+<p>権限が足りているのに出ない場合に限り、画面を疑います。左メニューが折りたたまれている、画面の高さが足りず一番下まで見えていない、権限が付く前の画面を開いたままにしている、といったケースです。左メニューを開いて下までスクロールし、ページを再読み込みしてください。</p>
+
+<h2 id="check">自分の権限を確かめる手順</h2>
+<ol>
+<li><strong>画面右上のアイコンで、ログイン中のメールアドレスを確認する：</strong>会社で使うと決めたアカウントかを見ます。</li>
+<li><strong>画面上部で、プロパティの名前を確認する：</strong>見たいサイトのものか、プロパティIDまで控えておくと確実です。</li>
+<li><strong>左メニューの［レポート］を開き、一番下まで見る：</strong>［ライブラリ］が無ければ、次に進みます。</li>
+<li><strong>［管理］→［プロパティのアクセス管理］を開く：</strong>自分のメールアドレスの行で、役割を見ます。</li>
+<li><strong>役割が分からないときは、管理者に聞く：</strong>一覧を開けない場合や、自分の行が見当たらない場合です。</li>
+</ol>
+<p>GA4の役割は5つあります。ライブラリの操作との関係を整理すると、次のようになります（出典：<a href="https://support.google.com/analytics/answer/9305587?hl=ja" target="_blank" rel="noopener">アクセス権とデータ制限の管理｜アナリティクス ヘルプ</a>）。</p>
+<table class="compare-table">
+<tr><th>役割</th><th>主にできること</th><th>ライブラリでの編集・公開</th></tr>
+<tr><td>管理者</td><td>すべての管理。ユーザーの追加・削除、役割の変更</td><td>できる</td></tr>
+<tr><td>編集者</td><td>プロパティの設定全般。ユーザーの管理はできない</td><td>できる</td></tr>
+<tr><td>マーケティング担当者</td><td>オーディエンス、イベント、キーイベントの作成・編集</td><td>できない</td></tr>
+<tr><td>アナリスト</td><td>データ探索をプロパティ内の人と共有する</td><td>できない</td></tr>
+<tr><td>閲覧者</td><td>データと設定を見る。自分用のデータ探索を作る</td><td>できない</td></tr>
+</table>
+<p>「マーケティング担当者」という名前から、レポートの編集もできると思いがちですが、コレクションの作成や公開に必要なのは管理者か編集者です（出典：<a href="https://support.google.com/analytics/answer/10460557?hl=ja" target="_blank" rel="noopener">[GA4] レポート ナビゲーションをカスタマイズする｜アナリティクス ヘルプ</a>）。</p>
+
+<h2 id="fix">編集者の役割を付けてもらう方法と依頼文の例</h2>
+<p>役割を変えられるのは、管理者だけです（出典：<a href="https://support.google.com/analytics/answer/9305587?hl=ja" target="_blank" rel="noopener">アクセス権とデータ制限の管理｜アナリティクス ヘルプ</a>）。編集者の人に頼んでも変更できないので、依頼する相手を間違えないようにしてください。管理者の操作は次のとおりです。</p>
+<ol>
+<li>［管理］を開き、［プロパティのアクセス管理］をクリックする</li>
+<li>対象の人の行を選ぶ。いなければ、メールアドレスを追加する</li>
+<li>役割を「編集者」に変えて保存する</li>
+</ol>
+<p>社内の管理者や代理店に頼むときは、目的と範囲を書くと話が早く進みます。次の文をそのまま使えます。</p>
+<div class="highlight-card">
+<p><strong>依頼文の例：</strong>GA4のプロパティ「（プロパティ名・ID）」で、左メニューに集客のレポートを出したいのですが、ライブラリが表示されません。お手数ですが、（メールアドレス）にプロパティ単位で「編集者」の役割を付けていただけますか。難しい場合は、「ライフサイクル」コレクションの公開をお願いします。</p>
+</div>
+<div class="highlight-card highlight-card--warning">
+<p><strong>注意：</strong>編集者は、レポートの並び替えだけでなく、プロパティの設定全般を変えられます。データの保持期間やキーイベントの設定も対象です。全員を編集者にするのではなく、設定を触る人を1〜2人に絞り、ほかの人は閲覧者のままにするのが安全です。</p>
+</div>
+<p>管理者が退職していて誰も分からない、という場合は、先に管理者の権限を取り戻す必要があります。確認の順番は<a href="https://lnx.co.jp/column/web-marketing/web-staff-resigned-ads-analytics-handover/">Web担当者が退職したときの広告・計測の引き継ぎ</a>で解説しています。</p>
+
+<h2 id="viewer">編集者になれないとき、閲覧者のままでできること</h2>
+<p>会社の決まりで編集者をもらえなくても、見たい数字にたどり着く方法はあります。</p>
+<h3>必要なコレクションを1回だけ公開してもらう</h3>
+<p>コレクションは、一度公開すれば、そのプロパティを見られるすべての人の左メニューに出ます（出典：<a href="https://support.google.com/analytics/answer/10460557?hl=ja" target="_blank" rel="noopener">[GA4] レポート ナビゲーションをカスタマイズする｜アナリティクス ヘルプ</a>）。<strong>自分が編集者になる必要はありません。</strong>「集客を見たいだけ」という人には、これが一番早い方法です。</p>
+<h3>データ探索で自分用の表を作る</h3>
+<p>閲覧者でも、自分用のデータ探索を作成・編集・削除できます（出典：<a href="https://support.google.com/analytics/answer/9305587?hl=ja" target="_blank" rel="noopener">アクセス権とデータ制限の管理｜アナリティクス ヘルプ</a>）。流入元ごとのセッション数やキーイベント数なら、探索の自由形式で表にできます。作り方は<a href="https://lnx.co.jp/column/analytics/ga4-exploration-report-ads/">GA4の探索レポートで広告成果を分析する方法</a>を参考にしてください。</p>
+<h3>今あるレポートの見え方を変える</h3>
+<p>閲覧者は、レポートに比較を追加したり、2つ目のディメンションを足したりして、表示を切り替えられます（出典：<a href="https://support.google.com/analytics/answer/9305587?hl=ja" target="_blank" rel="noopener">アクセス権とデータ制限の管理｜アナリティクス ヘルプ</a>）。レポートの書き出しも、閲覧者の役割で行えます（出典：<a href="https://support.google.com/analytics/answer/9317657?hl=ja" target="_blank" rel="noopener">[GA4] レポートを共有、エクスポートする｜アナリティクス ヘルプ</a>）。</p>
+<p>ただし、毎月同じ表を作り直しているなら、手間のほうが大きくなります。その場合は、編集者に頼んでレポートを左メニューに固定してもらうほうが、間違いも減ります。</p>
+
+<h2 id="publish">ライブラリが出たら：レポートを公開する手順と注意点</h2>
+<p>編集者以上になったら、ライブラリから必要なレポートを左メニューに出します。よく使うのは、集客・エンゲージメント・収益化がまとまった「ライフサイクル」です。</p>
+<ol>
+<li>左メニューの［レポート］→一番下の［ライブラリ］を開く</li>
+<li>「ライフサイクル」のカードを探し、メニュー（縦の3点）を開く</li>
+<li>［公開］をクリックする</li>
+</ol>
+<p>「ほかの会社のGA4には最初から集客があるのに、うちには無い」という違いは、作ったときの設定で生まれます。ライフサイクルは、プロパティの作成時に［ベースライン レポートの取得］を選んだ場合や、2023年3月27日より前に作ったプロパティなどで、最初から表示されます（出典：<a href="https://support.google.com/analytics/answer/12924233?hl=ja" target="_blank" rel="noopener">ライフサイクル コレクション｜アナリティクス ヘルプ</a>）。ほかのビジネス目標を選んで作ると、「ビジネス目標」のコレクションが表示されます（出典：<a href="https://support.google.com/analytics/answer/9212670?hl=ja" target="_blank" rel="noopener">Google アナリティクス レポートの概要｜アナリティクス ヘルプ</a>）。故障ではありません。</p>
+<p>Search Consoleのレポートも、連携しただけでは出ません。コレクションが初期状態で非公開になっているため、同じ手順で公開します（出典：<a href="https://support.google.com/analytics/answer/13682862?hl=ja" target="_blank" rel="noopener">[GA4] 検索クエリレポート｜アナリティクス ヘルプ</a>）。連携の手順は<a href="https://lnx.co.jp/column/analytics/ga4-search-console-link-guide/">GA4とSearch Console連携｜手順と数値のズレ</a>にまとめています。</p>
+<h3>公開する前に知っておきたい4つのこと</h3>
+<ul>
+<li><strong>全員のメニューが変わる：</strong>公開・非公開は自分だけの設定ではありません。使っている人がいるコレクションを、断りなく非公開にしないでください。</li>
+<li><strong>数に上限がある：</strong>コレクションは1つのプロパティに7個、トピックは1つのコレクションに5個、レポートは1つのトピックに10個までです。</li>
+<li><strong>並び順は選べない：</strong>コレクションは名前の順に並び、順番は変更できません。</li>
+<li><strong>「リンク解除」は元に戻せない：</strong>テンプレートとのリンクを外すと、Googleによるレポートの更新が反映されなくなり、再びつなぐことはできません。</li>
+</ul>
+<p>いずれもヘルプに記載されている仕様です（出典：<a href="https://support.google.com/analytics/answer/10460557?hl=ja" target="_blank" rel="noopener">[GA4] レポート ナビゲーションをカスタマイズする｜アナリティクス ヘルプ</a>）。</p>
+
+<h2 id="judge">それでも解決しないときの判断の目安</h2>
+<ul>
+<li><strong>役割が編集者以上で、ライブラリが出ない：</strong>別のブラウザか、シークレットウィンドウで同じアカウントにログインして見比べます。そこで出るなら、普段のブラウザの拡張機能や表示の問題です。</li>
+<li><strong>役割を変えてもらった直後に出ない：</strong>ページを開き直し、プロパティが変更してもらったものと同じかを確かめます。翌日になっても出なければ、管理者に画面を見せてもらい、対象のプロパティと役割を照らし合わせてください（当社が実務で見ている目安です）。</li>
+<li><strong>公開したのにレポートの数字が空：</strong>ライブラリの問題ではなく、計測の問題です。タグの設定や、データが入るまでの時間を確かめます。</li>
+<li><strong>管理者が代理店だけで、自社に1人もいない：</strong>ライブラリより先に解決すべき状態です。自社のアカウントに管理者の役割を付けてもらってください。</li>
+</ul>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>ライブラリが出ないという小さなつまずきは、<strong>「自社のGA4を、自社で管理できているか」を確かめる良いきっかけ</strong>です。原因が閲覧者の役割だったなら、次に見てほしいのは、管理者が誰なのかです。広告の成果を測る土台を社外の1社だけが握っていると、契約が終わったときに、設定の変更も過去の数字の確認も止まってしまいます。</p>
+<p>おすすめの形は、管理者を自社に2人、設定を触る編集者を自社と代理店に1人ずつ、数字を見るだけの人は閲覧者、という分け方です。そのうえで、毎週見るレポートを1つのコレクションにまとめて公開しておけば、担当者が替わっても同じ画面で会話ができます。LnXの広告運用代行では、GA4やコンバージョン計測の整理も含めて、広告の成果を判断できる状態づくりからご相談を承ります。</p>
+<p>※GA4の画面や項目の名前は、予告なく変わることがあります。この記事は2026年12月24日時点で確認した公式ヘルプをもとにしています。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">Web広告運用代行</p>
+<div class="article-cta__title">GA4の権限と計測の整理から、広告の成果が見える状態にしませんか</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/ad-lp/">広告運用代行の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>GA4のライブラリはどこにありますか？</summary><div class="article-faq__body"><p>左メニューの［レポート］を開いたときの、一番下にあります。ホーム、探索、広告の画面を開いているときには表示されません。［レポート］を開いても無い場合は、編集者以上の役割が付いていない可能性が高いです。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>閲覧者のままで、ライブラリを使う方法はありますか？</summary><div class="article-faq__body"><p>ありません。コレクションの作成・編集・公開には、管理者か編集者の役割が必要です。見たいレポートが決まっているなら、編集者以上の人に一度だけ公開してもらえば、閲覧者の左メニューにも表示されます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>自分で作ったGA4なのに、ライブラリが出ません。</summary><div class="article-faq__body"><p>別のGoogleアカウントでログインしていないかを確かめてください。役割はメールアドレスごとに付くため、作成したときと違うアカウントで開くと、ライブラリが出ないことがあります。あわせて、開いているプロパティが目的のものかも確認します。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>ライブラリでレポートを開いたら、ダウンロードできません。</summary><div class="article-faq__body"><p>ライブラリから開くと、レポートは編集用の画面で表示されます。公式ヘルプでは、この状態では共有やダウンロードができないと説明されています。左メニューの［レポート］から同じレポートを開き直すと、書き出せます。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>コレクションを非公開にすると、データは消えますか？</summary><div class="article-faq__body"><p>左メニューに出るかどうかが変わるだけで、計測したデータを消す操作ではありません。ただし、プロパティを使う全員のメニューから消えるので、見ている人がいないかを先に確認してください。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/ga4-search-console-link-guide/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GA4とSearch Console連携｜手順と数値のズレ</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/analytics/ga4-campaign-not-showing/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ GA4でキャンペーンが表示されない原因と確認手順</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/web-marketing/web-staff-resigned-ads-analytics-handover/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ Web担当者が退職したときの広告・計測の引き継ぎ</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#symptom">まず「何が出ないのか」を分ける</a></li><li><a href="#causes">GA4のライブラリが表示されない5つの原因</a></li><li><a href="#check">自分の権限を確かめる手順</a></li><li><a href="#fix">編集者の役割を付けてもらう方法と依頼文の例</a></li><li><a href="#viewer">編集者になれないとき、閲覧者のままでできること</a></li><li><a href="#publish">ライブラリが出たら：レポートを公開する手順と注意点</a></li><li><a href="#judge">それでも解決しないときの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
