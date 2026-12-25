@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T88FG4HN');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8"/>
+<title>「見つかりませんでした（404）」の対処と放置の判断 | LnX合同会社</title>
+<!-- SEO: canonical / OGP -->
+<link rel="canonical" href="https://lnx.co.jp/column/seo/not-found-404-search-console/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="「見つかりませんでした（404）」の対処と放置の判断 | LnX合同会社"/>
+<meta property="og:description" content="Search Consoleの「見つかりませんでした（404）」を、放置してよいものと直すべきものに分ける手順を解説。順位への影響、参照元とサイトマップの調べ方、戻す・301で転送する・404のままにするの選び方、トップページへの一括転送など避けたい直し方、件数が減らないときの待ち方を公式情報をもとに整理します。"/>
+<meta property="og:url" content="https://lnx.co.jp/column/seo/not-found-404-search-console/"/>
+<meta property="og:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta property="og:site_name" content="LnX合同会社"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="「見つかりませんでした（404）」の対処と放置の判断 | LnX合同会社"/>
+<meta name="twitter:description" content="Search Consoleの「見つかりませんでした（404）」を、放置してよいものと直すべきものに分ける手順を解説。順位への影響、参照元とサイトマップの調べ方、戻す・301で転送する・404のままにするの選び方、トップページへの一括転送など避けたい直し方、件数が減らないときの待ち方を公式情報をもとに整理します。"/>
+<meta name="twitter:image" content="https://lnx.co.jp/assets/img/ogp.webp"/>
+<meta content="Search Consoleの「見つかりませんでした（404）」を、放置してよいものと直すべきものに分ける手順を解説。順位への影響、参照元とサイトマップの調べ方、戻す・301で転送する・404のままにするの選び方、トップページへの一括転送など避けたい直し方、件数が減らないときの待ち方を公式情報をもとに整理します。" name="description"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/favicon-180.webp">
+<link href="../../../assets/css/styles.css?v=1" rel="stylesheet"/>
+<link href="../../../assets/css/site-v4.css?v=7" rel="stylesheet"/>
+<style>
+    .article-wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-hero { background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(124,58,237,.06)); border-bottom: 1px solid rgba(15,23,42,.08); padding: 64px 0 48px; }
+    .article-hero__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--brand3); margin-bottom: 16px; }
+    .article-hero__kicker span { width: 6px; height: 6px; border-radius: 999px; background: var(--brand3); display: inline-block; }
+    .article-hero__title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: var(--txt); margin: 0 0 20px; }
+    .article-hero__meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+    .article-hero__meta time { font-weight: 600; }
+    .article-hero__tag { padding: 4px 10px; border-radius: 999px; background: rgba(37,99,235,.10); color: var(--brand3); font-size: 12px; font-weight: 800; }
+    .article-container { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 var(--hpad); }
+    .article-body { padding: 56px 0 80px; font-size: 15.5px; line-height: 1.9; color: rgba(15,23,42,.80); }
+    .article-body > h2 { font-size: clamp(20px, 2.4vw, 26px) !important; font-weight: 900 !important; letter-spacing: -.02em !important; color: var(--txt) !important; margin: 56px 0 20px !important; padding-bottom: 10px !important; border-bottom: 2px solid rgba(37,99,235,.18) !important; }
+    .article-body > h2::first-letter { font-size: 1em !important; font-style: normal !important; }
+    .article-body h3 { font-size: 17px; font-weight: 900; color: var(--txt); margin: 36px 0 14px; padding-left: 14px; border-left: 3px solid var(--brand3); }
+    .article-body p { margin: 0 0 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 8px; }
+    .article-body li { line-height: 1.75; }
+    .toc { background: rgba(37,99,235,.05); border: 1px solid rgba(37,99,235,.14); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 14px; }
+    .toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .toc li { font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .toc a { color: rgba(15,23,42,.75); text-decoration: none; border-bottom: 1px solid transparent; transition: .15s ease; }
+    .toc a:hover { color: var(--brand3); border-bottom-color: rgba(37,99,235,.3); }
+    .lead-box { background: rgba(255,255,255,.96); border: 1px solid rgba(15,23,42,.10); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; box-shadow: var(--shadow2); }
+    .lead-box__title { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+    .lead-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+    .lead-box li { font-size: 14.5px; font-weight: 500; }
+    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow2); }
+    .cost-table th { background: linear-gradient(135deg, var(--brand3), var(--brand1)); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; text-align: left; }
+    .cost-table td { padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.08); vertical-align: top; line-height: 1.65; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: rgba(37,99,235,.03); }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13.5px; }
+    .compare-table th, .compare-table td { border: 1px solid rgba(15,23,42,.12); padding: 12px 14px; text-align: left; vertical-align: top; }
+    .compare-table th { background: rgba(37,99,235,.06); font-weight: 800; color: var(--txt); }
+    .compare-table td { color: rgba(15,23,42,.78); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 28px; }
+    .scope-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow2); }
+    .scope-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .scope-card__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: 0 0 auto; background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.10)); }
+    .scope-card__name { font-size: 14px; font-weight: 900; color: var(--txt); margin: 0; }
+    .scope-card__desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+    .highlight-card { border-left: 4px solid var(--brand3); background: rgba(37,99,235,.05); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; }
+    .highlight-card--warning { border-left-color: #f59e0b; background: rgba(245,158,11,.06); }
+    .highlight-card--success { border-left-color: #10b981; background: rgba(16,185,129,.06); }
+    .highlight-card p { margin: 0; font-size: 14.5px; }
+    .highlight-card strong { color: var(--brand3); }
+    .highlight-card--warning strong { color: #d97706; }
+    .highlight-card--success strong { color: #059669; }
+    .checklist { border: 1px solid rgba(37,99,235,.18); background: rgba(37,99,235,.04); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 28px; }
+    .checklist__title { font-size: 14px; font-weight: 900; color: var(--brand3); margin: 0 0 16px; }
+    .checklist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.7; }
+    .checklist li::before { content: "\25A1"; font-size: 16px; color: var(--brand3); flex: 0 0 auto; margin-top: 1px; font-weight: 900; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 28px; }
+    .compare-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); }
+    .compare-card__label { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand3); margin: 0 0 8px; }
+    .compare-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; }
+    .compare-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .compare-card li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .article-faq { display: grid; gap: 12px; margin: 0 0 28px; }
+    .article-faq__item { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); box-shadow: var(--shadow2); overflow: hidden; }
+    .article-faq__item summary { cursor: pointer; list-style: none; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; font-weight: 800; font-size: 14.5px; color: rgba(15,23,42,.90); }
+    .article-faq__item summary::-webkit-details-marker { display: none; }
+    .faq-q-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand1), var(--brand3)); color: #fff; font-size: 12px; font-weight: 900; margin-top: 1px; }
+    .article-faq__body { padding: 0 20px 18px 58px; border-top: 1px solid rgba(15,23,42,.08); }
+    .article-faq__body p { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .article-cta { border-radius: 20px; border: 1px solid rgba(124,58,237,.20); background: radial-gradient(closest-side at 20% 30%, rgba(37,99,235,.10), transparent 65%), radial-gradient(closest-side at 80% 70%, rgba(124,58,237,.08), transparent 70%), rgba(255,255,255,.96); box-shadow: var(--shadow); padding: 32px; margin: 48px 0 28px; text-align: center; }
+    .article-cta__label { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--brand1); margin-bottom: 10px; }
+    .article-cta__title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: -.01em; margin: 0 0 10px; }
+    .article-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--brand3); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 18px 44px rgba(37,99,235,.22); transition: .2s ease; }
+    .article-cta__btn:hover { transform: translateY(-2px); }
+    .article-author { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(15,23,42,.08); background: rgba(255,255,255,.94); margin: 40px 0 0; }
+    .article-author__icon { width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, var(--brand1), var(--brand3)); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .article-author__name { font-weight: 900; font-size: 15px; margin: 0 0 3px; }
+    .article-author__bio { font-size: 13px; color: var(--soft); margin: 0; }
+    .article-sidebar { position: sticky; top: 90px; }
+    .sidebar-card { border: 1px solid rgba(15,23,42,.10); background: rgba(255,255,255,.96); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow2); margin-bottom: 18px; }
+    .sidebar-card__title { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin: 0 0 12px; }
+    .sidebar-toc ol { margin: 0; padding-left: 16px; display: grid; gap: 8px; }
+    .sidebar-toc li { font-size: 13px; line-height: 1.5; }
+    .sidebar-toc a { color: rgba(15,23,42,.68); text-decoration: none; transition: .15s ease; }
+    .sidebar-toc a:hover { color: var(--brand3); }
+    .sidebar-cta { background: linear-gradient(150deg, #1E6BFF, #0A2FA8); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+    .sidebar-cta p { font-size: 13px; margin: 0 0 14px; opacity: .92; }
+    .sidebar-cta a { display: block; background: #fff; color: #0A2FA8; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 999px; transition: .18s ease; }
+    .sidebar-cta a:hover { transform: translateY(-2px); }
+    @media (max-width: 980px) { .article-container { grid-template-columns: 1fr; } .article-sidebar { display: none; } .scope-grid { grid-template-columns: 1fr; } .compare-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .article-hero { padding: 48px 0 36px; } .article-body { padding: 36px 0 56px; } }
+
+/* 出典・外部リンクはリンクと分かる見た目にする */
+.article-body a[target="_blank"]{color:var(--brand3);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.article-body a[target="_blank"]:hover{opacity:.75}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "「見つかりませんでした（404）」の対処と放置の判断",
+  "description": "Search Consoleの「見つかりませんでした（404）」を、放置してよいものと直すべきものに分ける手順を解説。順位への影響、参照元とサイトマップの調べ方、戻す・301で転送する・404のままにするの選び方、トップページへの一括転送など避けたい直し方、件数が減らないときの待ち方を公式情報をもとに整理します。",
+  "url": "https://lnx.co.jp/column/seo/not-found-404-search-console/",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LnX合同会社",
+    "url": "https://lnx.co.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lnx.co.jp/assets/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lnx.co.jp/column/seo/not-found-404-search-console/"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TOP",
+      "item": "https://lnx.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://lnx.co.jp/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SEO/AIO",
+      "item": "https://lnx.co.jp/column/seo/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "「見つかりませんでした（404）」の対処と放置の判断",
+      "item": "https://lnx.co.jp/column/seo/not-found-404-search-console/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "「見つかりませんでした（404）」は放置しても大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要になって削除したページや、見覚えのないURLなら放置して問題ありません。Googleは、存在しないページが404を返すのは想定内で、サイト全体の登録や順位に影響しないと説明しています。今も必要なページ、URLを変えたページ、自社のリンクやサイトマップに残っているURLだけは直してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "404のURLは、すべてトップページへ転送すればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "おすすめしません。無関係なページへの転送は、Googleにソフト404として扱われます。来た人も、探していた情報が見つからず混乱します。転送するのは、内容が同等の代わりのページがあるURLだけにしてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "存在した覚えのないURLが404に出ています。不正アクセスですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "404を返しているだけなら、多くは心配いりません。リンクの書き間違いや、Googleが文字列をURLとして読み取った場合にも出ます。そのURLが実際に開けて、知らない内容が表示される場合は改ざんの可能性があるため、「セキュリティの問題」を確認し、制作会社やサーバー会社に連絡してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "404と410は、どちらを返すべきですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "どちらでもかまいません。Googleはインデックス登録において、404と410を同じように扱うと説明しています。410のほうが、その後にGoogleが確認しに来る頻度は下がるのが普通ですが、一般的な会社のサイトで設定を変えてまで使う必要はほとんどありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "直したのに、404の件数が減らないのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "レポートは、Googleが前回読みに来た時点の結果だからです。URL検査の「公開URLをテスト」で問題がなければ、次に読みに来るまで待ちます。404のままでよいURLが一覧に残っている場合、件数は0にはなりません。"
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="site-v4 col-v4">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T88FG4HN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ===== Header ===== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../../../" class="brand">
+      <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="brand__logo" width="160" height="160">
+      <div class="brand__name">LnX合同会社</div>
+    </a>
+    <nav class="nav__menu">
+      <a href="../../../">TOP</a>
+      <a href="../../../company.html">会社概要</a>
+      <a href="../../../services.html">事業内容</a>
+      <a href="../../../works.html">実績</a>
+      <a href="../../../cases/">支援事例</a>
+      <a class="nav__active" href="../../../column/">コラム</a>
+    </nav>
+    <div class="nav__right">
+      <a href="../../../contact.html" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="js-hamburger" aria-label="メニューを開く" aria-controls="js-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<!-- ===== 記事ヒーロー ===== -->
+<section class="article-hero">
+<div class="article-wrap">
+<nav class="article-breadcrumb" aria-label="パンくずリスト">
+<a href="../../../">TOP</a>
+<span class="sep">/</span>
+<a href="../../../column/">コラム</a>
+<span class="sep">/</span>
+<a href="../../../column/seo/">SEO/AIO</a>
+<span class="sep">/</span>
+<span class="cur">「見つかりませんでした（404）」の対処と放置の判断</span>
+</nav>
+<p class="article-hero__kicker"><span></span>SEO/AIO</p>
+<h1 class="article-hero__title">「見つかりませんでした（404）」の<br/>対処と放置の判断</h1>
+<div class="article-hero__meta">
+<time datetime="2026-12-25">2026年12月25日</time>
+<span class="article-hero__tag">SEO</span><span class="article-hero__tag">Search Console</span><span class="article-hero__tag">404エラー</span></div>
+</div>
+</section>
+<!-- ===== 記事本文 ===== -->
+<div class="article-container">
+<main>
+<article class="article-body">
+<div class="lead-box">
+<p class="lead-box__title">この記事でわかること</p>
+<ul>
+<li>Search Consoleの「見つかりませんでした（404）」が、放置してよいものか直すべきものかの見分け方</li><li>404が出るURLの出どころ（内部リンク・サイトマップ・外部リンク）の調べ方</li><li>「戻す・転送する・そのまま404にする」の選び方と、やってはいけない直し方</li><li>件数が減らないときの待ち方と、社内への説明のしかた</li>
+</ul>
+</div>
+<p>Search Consoleを開いたら、「ページがインデックスに登録されなかった理由」に「見つかりませんでした（404）」が何十件も並んでいた。身に覚えのないURLまで混ざっていて、全部直すべきなのか分からない。サイトの担当になった方からよく聞く悩みです。この記事では、Googleの公式ドキュメントをもとに、直すものと放置するものを仕分ける手順を整理します。</p>
+<div class="highlight-card highlight-card--success">
+<p><strong>結論：</strong>「見つかりませんでした（404）」は、ほとんどの場合、放置して問題ありません。Googleは、存在しないページが404を返すのは想定内で、サイト全体の登録や順位には影響しないと説明しています。直すべきなのは、間違って消えたページ、URLを変えたのに転送していないページ、自社サイトのリンクやサイトマップに残っている古いURLの3つです。代わりのページがあるURLだけを301で転送し、残りは404のままにします。すべてをトップページへ転送する直し方は避けてください。</p>
+</div>
+<nav aria-label="目次" class="toc">
+<p class="toc__title">目次</p>
+<ol>
+<li><a href="#meaning">「見つかりませんでした（404）」は順位に影響するのか</a></li><li><a href="#sort">放置してよい404と、直すべき404の見分け方</a></li><li><a href="#check">404の出どころを確かめる手順</a></li><li><a href="#fix">状態別の直し方：戻す・転送する・404のままにする</a></li><li><a href="#ng">やってはいけない4つの直し方</a></li><li><a href="#after">直した後の「修正を検証」と、件数が減らないとき</a></li><li><a href="#judge">自分で直すか、相談するかの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="meaning">「見つかりませんでした（404）」は順位に影響するのか</h2>
+<p>この表示は、Googleがそのページを読みに行ったところ、サーバーが「そのページはありません」という返事（404）をした、という意味です。Search Consoleのヘルプでは、別のページからのリンクをたどって見つけたURLか、以前あって削除されたページの可能性があると説明されています（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。</p>
+<p>気になるのは順位への影響ですが、Googleの説明ははっきりしています。すでに無いページや、もともと無かったページが404を返すのは想定内のことで、<strong>手動による対策（ペナルティ）の対象になることも、サイト全体のインデックス登録やランキングに影響することもありません</strong>（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=ja" target="_blank" rel="noopener">Google 検索のクロールエラーのトラブルシューティング｜Google 検索セントラル</a>）。</p>
+<p>ただし、影響が無いのは「無くてよいページ」の話です。404になったURL自体は、いずれ検索結果から外れます。問い合わせを生んでいたサービスページが404になっていれば、その分の流入は失われます。つまり見るべきなのは<strong>件数ではなく、どのURLが404になっているか</strong>です。</p>
+<p>よく似た「ソフト404」は、ページが無いのにサーバーが「正常」と返している状態で、直し方が異なります。そちらが出ている場合は<a href="https://lnx.co.jp/column/seo/soft-404-search-console-fix/">ソフト404の原因と対処｜Search Consoleでの直し方</a>を見てください。</p>
+
+<h2 id="sort">放置してよい404と、直すべき404の見分け方</h2>
+<p>一覧のURLを、次の表に当てはめて仕分けます。迷ったら「今もそのページを人に見てほしいか」「代わりのページがあるか」の2つで決めます。</p>
+<table class="compare-table">
+<tr><th>404になっているURL</th><th>対応</th><th>理由</th></tr>
+<tr><td>今も必要なページ（サービス紹介、問い合わせ、人気記事など）</td><td><strong>すぐ直す</strong></td><td>誤って削除・非公開にした可能性がある</td></tr>
+<tr><td>URLを変えたページの、古いほうのURL</td><td><strong>直す</strong></td><td>新しいURLへ転送しないと、古いリンクから来た人が行き止まりになる</td></tr>
+<tr><td>自社サイトのリンクやサイトマップに残っているURL</td><td><strong>直す</strong></td><td>自社で直せる案内の間違い。来た人も同じ行き止まりに着く</td></tr>
+<tr><td>他社サイトから紹介されているURL</td><td>代わりがあれば転送</td><td>紹介元から来る人を受け止められる</td></tr>
+<tr><td>終了したキャンペーンや販売終了の商品で、代わりが無い</td><td>放置してよい</td><td>404を返すのが正しい状態</td></tr>
+<tr><td>見覚えのない文字列のURL</td><td>放置してよい</td><td>入力ミスのリンクや、Googleが拾ったURLのような文字列のことが多い</td></tr>
+</table>
+<p>見覚えのないURLが並ぶと、不正アクセスを疑いたくなります。Googleは、サイトに存在したことのないURLが404として報告されることはあり、通常は無視してよいと説明しています（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=ja" target="_blank" rel="noopener">Google 検索のクロールエラーのトラブルシューティング｜Google 検索セントラル</a>）。リンクの書き間違いや、CMSが自動で作ったリンク、JavaScriptの中の文字列をGoogleがたどった場合などに起こります（出典：<a href="https://developers.google.com/search/blog/2011/05/do-404s-hurt-my-site?hl=ja" target="_blank" rel="noopener">404 エラーがサイトに与える悪影響｜Google 検索セントラル ブログ</a>）。</p>
+<div class="highlight-card highlight-card--warning">
+<p><strong>注意：</strong>見覚えのないURLが404ではなく、実際に開けて知らない商品や外国語のページが表示される場合は話が別です。改ざんの可能性があるため、Search Consoleの「セキュリティの問題」を確認し、制作会社やサーバー会社にすぐ連絡してください。</p>
+</div>
+
+<h2 id="check">404の出どころを確かめる手順</h2>
+<p>仕分けに必要な情報は、Search Consoleだけでほぼ集まります。</p>
+<h3>手順1：一覧を開き、サイトマップにあるURLへ絞り込む</h3>
+<p>「インデックス作成」→「ページ」を開き、理由の一覧から「見つかりませんでした（404）」を選びます。次に、画面上部の絞り込みを「すべての送信済みページ」に切り替えます。これは、送信したサイトマップに載っているURLだけを表示する機能です（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。<strong>サイトマップは「見てほしいページの一覧」なので、ここに404が残っていれば優先して直します。</strong></p>
+<h3>手順2：1件ずつブラウザで開いてみる</h3>
+<p>レポートは、Googleが前回読みに来た時点の結果です。すでに直っていて、普通に開けるURLも混ざります。ログインしていない状態（シークレットウィンドウ）で開くのがポイントです。管理画面にログインしたままだと、非公開のページが自分にだけ見えることがあります。</p>
+<h3>手順3：URL検査で「参照元ページ」を見る</h3>
+<p>URLの右にある虫めがねからURL検査を開くと、「参照元ページ」が分かる場合があります。GoogleがそのURLを見つけるのに使った可能性のあるページです。表示が無くても、リンク元が無いとは限りません（出典：<a href="https://support.google.com/webmasters/answer/9012289?hl=ja" target="_blank" rel="noopener">URL 検査ツール｜Search Console ヘルプ</a>）。参照元が自社のページなら、そのページのリンクを直します。</p>
+<h3>手順4：実際に人が来ているかを確かめる</h3>
+<p>GA4の「ページとスクリーン」で、404ページのタイトル（「ページが見つかりません」など）を検索すると、行き止まりに着いた人の数がおおよそ分かります。404ページにも計測タグが入っていることが前提です。Search Consoleの検索パフォーマンスで、期間を長めにしてそのURLのクリック数を見る方法もあります。過去に多く見られていたURLほど、先に対応します。</p>
+<div class="checklist">
+<p class="checklist__title">仕分けのときに書き出す項目</p>
+<ul>
+<li>404になっているURL</li>
+<li>サイトマップに載っているか</li>
+<li>参照元ページ（自社か、他社か、不明か）</li>
+<li>過去のクリック数・問い合わせの有無</li>
+<li>代わりになるページのURL（無ければ「無し」）</li>
+<li>決めた対応（戻す・転送・404のまま）と担当者</li>
+</ul>
+</div>
+<p>一覧に表示されるURLの例は1,000件までで、1,000件未満でもすべてが出るとは限りません（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。大きなサイトでは、一覧を1件ずつ追うより「/old-blog/ で始まるURL」のように、共通する形でまとめて考えるほうが早く片づきます。</p>
+
+<h2 id="fix">状態別の直し方：戻す・転送する・404のままにする</h2>
+<h3>1. 間違って消えたページは、同じURLで戻す</h3>
+<p>ごみ箱や下書きに残っていれば、元と同じURLで公開し直します。似た内容を別のURLで作り直すと、転送の設定がもう1つ必要になります。</p>
+<p>WordPressで、トップページは開けるのに投稿や固定ページが軒並み404になる場合は、ページが消えたのではなく、URLの設定が崩れている可能性があります。公式ドキュメントでは、管理画面の「設定」→「パーマリンク設定」でパーマリンクをリセットする方法が案内されています（出典：<a href="https://ja.wordpress.org/support/article/common-wordpress-errors/" target="_blank" rel="noopener">WordPress の一般的なエラー｜WordPress.org 日本語</a>）。<strong>URLの形そのものは変えない</strong>でください。変えると、すべての記事のURLが変わり、404がさらに増えます。</p>
+<h3>2. URLを変えた・統合したページは、301で転送する</h3>
+<p>移転先や、内容が同等の代わりのページがあるときは、恒久的な転送（301）を設定します。Googleも、明確な代わりのページがある場合は301を返すよう案内しています（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=ja" target="_blank" rel="noopener">Google 検索のクロールエラーのトラブルシューティング｜Google 検索セントラル</a>）。Apacheのサーバーなら、.htaccessに次のように書きます（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=ja" target="_blank" rel="noopener">リダイレクトと Google 検索｜Google 検索セントラル</a>）。</p>
+<div class="highlight-card">
+<p><code>Redirect permanent "/old" "https://example.com/new"</code></p>
+</div>
+<p>書き間違えるとサイト全体が表示されなくなることがあります。編集の前に、必ず元のファイルを保存してください。WordPressなら、転送用のプラグインを使う方法もあります。転送を設定したら、サイト内のリンクも新しいURLに書き換えます。転送は長く残すのが基本で、Googleはサイト移転の説明で、一般的には1年以上の維持をすすめています（出典：<a href="https://developers.google.com/search/docs/advanced/crawling/what-is-site-move?hl=ja" target="_blank" rel="noopener">サイトを移転する方法｜Google 検索セントラル</a>）。</p>
+<h3>3. 代わりが無いページは、404のままにする</h3>
+<p>何もしないのも正しい対応です。ただし、次の2つは済ませておきます。</p>
+<ul>
+<li><strong>サイトマップから外す：</strong>削除したURLが残っていれば取り除きます。</li>
+<li><strong>自社サイトのリンクを消す：</strong>古い記事の本文、メニュー、フッター、バナーのリンク先を直します。</li>
+</ul>
+<p>「完全に消した」と伝える410という返事もありますが、Googleはインデックス登録において404と410を同じように扱います。410のほうが、その後の確認の頻度は下がるのが普通です（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=ja" target="_blank" rel="noopener">Google 検索のクロールエラーのトラブルシューティング｜Google 検索セントラル</a>）。中小企業のサイトで、わざわざ410に変える必要はほとんどありません。</p>
+<h3>4. 404ページそのものを、案内板として使えるようにする</h3>
+<p>404は無くせないので、着いた人を帰さない工夫が効きます。ページが見つからないことを平易な言葉で伝え、サイト共通のメニューと、トップページや主なサービス、人気記事へのリンクを置きます。見た目を作り込んでも、サーバーの返事は404のままにしてください（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=ja" target="_blank" rel="noopener">Google 検索のクロールエラーのトラブルシューティング｜Google 検索セントラル</a>）。</p>
+
+<h2 id="ng">やってはいけない4つの直し方</h2>
+<table class="compare-table">
+<tr><th>やりがちな対応</th><th>何が起きるか</th></tr>
+<tr><td>404をすべてトップページへ転送する</td><td>無関係なページへの転送は、ソフト404として扱われる。探していた情報が無く、来た人も混乱する</td></tr>
+<tr><td>robots.txtで404のURLを止める</td><td>Googleが404の返事を確認できなくなり、インデックスからの削除が進まない</td></tr>
+<tr><td>中身の無い仮のページを作って埋める</td><td>これもソフト404の原因になる。役に立たないページが増えるだけになる</td></tr>
+<tr><td>「削除」ツールで一覧から消そうとする</td><td>検索結果から一時的に隠すための機能で、レポートの404は消えない</td></tr>
+</table>
+<p>上の3つはGoogleのドキュメントで避けるよう説明されています（出典：<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=ja" target="_blank" rel="noopener">Google 検索のクロールエラーのトラブルシューティング｜Google 検索セントラル</a>）。削除ツールについても、すでに404を返しているURLは時間とともに検索結果から外れるので、使う必要はないとされています（出典：<a href="https://developers.google.com/search/blog/2011/05/do-404s-hurt-my-site?hl=ja" target="_blank" rel="noopener">404 エラーがサイトに与える悪影響｜Google 検索セントラル ブログ</a>）。</p>
+<p>特に多いのが1つ目です。「404を0件にする」ことを目標にすると、この設定に行き着きやすくなります。件数は減っても別の理由に移るだけで、状況は良くなりません。</p>
+
+<h2 id="after">直した後の「修正を検証」と、件数が減らないとき</h2>
+<p>対応が終わったら、URL検査の「公開URLをテスト」で、戻したページが正常に開けるか、転送が働いているかを確かめます。そのうえで、404の詳細ページにある「修正を検証」を押します。検証は通常2週間ほどで終わりますが、長くかかることもあり、結果が出るまで押し直してはいけません（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。</p>
+<p>ここでつまずきやすいのが、<strong>「404のままでよい」と決めたURLが混ざっている場合</strong>です。Googleは、未修正のURLを1つでも見つけた時点で検証を止めます（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。放置するURLが残っている一覧で検証を押しても、合格しないことがあるのはこのためです。次のどちらかで進めます。</p>
+<ul>
+<li><strong>検証を押さずに待つ：</strong>検証は必須ではありません。押さなくても、Googleが次に読みに来たときに件数は更新されます。</li>
+<li><strong>サイトマップで絞ってから押す：</strong>直した重要なページだけのサイトマップを作って送信し、そのサイトマップで絞り込んで検証します。</li>
+</ul>
+<p>また、一度見つけたURLには、Googleがしばらく読みに来ます。頻度は次第に下がりますが、見つけたURLを完全に忘れさせる方法はありません（出典：<a href="https://support.google.com/webmasters/answer/7440203?hl=ja" target="_blank" rel="noopener">ページ インデックス登録レポート｜Search Console ヘルプ</a>）。件数がすぐ0にならなくても、直し方が間違っているわけではありません。</p>
+
+<h2 id="judge">自分で直すか、相談するかの判断の目安</h2>
+<ul>
+<li><strong>数件〜数十件で、不要なページばかり：</strong>対応は不要です。月に1回、重要なページが混ざっていないかだけ見ます。</li>
+<li><strong>重要なページが数件ある：</strong>戻すか転送すれば済みます。CMSの操作ができれば自社で対応できます。</li>
+<li><strong>リニューアルや引っ越しの直後に急に増えた：</strong>転送の設定漏れを疑います。旧URLと新URLの対応表を制作会社に出してもらい、問い合わせにつながっていたページから確認してください。問い合わせも減っている場合は<a href="https://lnx.co.jp/column/web-marketing/website-renewal-inquiries-dropped/">HPリニューアル後に問い合わせが減った原因</a>もあわせて確認します。</li>
+<li><strong>ブラウザでは開けるのに、404と出続ける：</strong>サーバーやセキュリティの設定で、Googleにだけ違う返事をしている可能性があります。URL検査の「公開URLをテスト」の結果を添えて、制作会社やサーバー会社に相談します。</li>
+<li><strong>何もしていないのに、公開中のページが次々404になる：</strong>システムの不具合や改ざんも考えられます。原因が分かるまで、更新作業を止めて相談してください。</li>
+</ul>
+<p>上司や取引先に件数を聞かれたときは、「全部で○件、うち対応が必要なものは○件、残りは削除済みのページで正常な状態です」と分けて伝えると、不要な作業を頼まれずに済みます。</p>
+
+<h2 id="lnx-view">LnXの見解</h2>
+<p>404の件数は、サイトの成績表ではありません。長く運営して、古いページを整理してきたサイトほど、404は自然に増えます。私たちが見るのは、<strong>問い合わせにつながるページと、サイトマップに載せたページに404が無いか</strong>の2点です。ここが0件なら、残りの件数に時間を使うより、読まれている記事の書き直しや、足りないページの追加に回すほうが成果に近づきます。</p>
+<p>そのうえで、404を増やさない仕組みは作っておく価値があります。URLを変えるときは転送とセットで行う、記事を消す前に代わりのページがあるかを確かめる、という2つを社内の決まりにするだけで、直すべき404はほとんど出なくなります。LnXのSEO・AIO対策では、こうした技術面の点検と、記事づくりや改善をまとめて支援しています。</p>
+<p>※Search Consoleの画面や表記は変わることがあります。この記事は2026年12月25日時点の公式ドキュメントをもとにしています。</p>
+
+<div class="article-cta">
+<p class="article-cta__label">SEO・AIO対策／オウンドメディア運用代行</p>
+<div class="article-cta__title">Search Consoleのエラー、直すべきものだけに絞って成果につなげませんか</div>
+<a class="article-cta__btn" href="https://lnx.co.jp/aio-lp/">SEO・AIO対策の詳細を見る</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="article-faq">
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>「見つかりませんでした（404）」は放置しても大丈夫ですか？</summary><div class="article-faq__body"><p>不要になって削除したページや、見覚えのないURLなら放置して問題ありません。Googleは、存在しないページが404を返すのは想定内で、サイト全体の登録や順位に影響しないと説明しています。今も必要なページ、URLを変えたページ、自社のリンクやサイトマップに残っているURLだけは直してください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>404のURLは、すべてトップページへ転送すればよいですか？</summary><div class="article-faq__body"><p>おすすめしません。無関係なページへの転送は、Googleにソフト404として扱われます。来た人も、探していた情報が見つからず混乱します。転送するのは、内容が同等の代わりのページがあるURLだけにしてください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>存在した覚えのないURLが404に出ています。不正アクセスですか？</summary><div class="article-faq__body"><p>404を返しているだけなら、多くは心配いりません。リンクの書き間違いや、Googleが文字列をURLとして読み取った場合にも出ます。そのURLが実際に開けて、知らない内容が表示される場合は改ざんの可能性があるため、「セキュリティの問題」を確認し、制作会社やサーバー会社に連絡してください。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>404と410は、どちらを返すべきですか？</summary><div class="article-faq__body"><p>どちらでもかまいません。Googleはインデックス登録において、404と410を同じように扱うと説明しています。410のほうが、その後にGoogleが確認しに来る頻度は下がるのが普通ですが、一般的な会社のサイトで設定を変えてまで使う必要はほとんどありません。</p></div></details>
+<details class="article-faq__item"><summary><span class="faq-q-badge">Q</span>直したのに、404の件数が減らないのはなぜですか？</summary><div class="article-faq__body"><p>レポートは、Googleが前回読みに来た時点の結果だからです。URL検査の「公開URLをテスト」で問題がなければ、次に読みに来るまで待ちます。404のままでよいURLが一覧に残っている場合、件数は0にはなりません。</p></div></details>
+</div>
+<!-- 関連記事 -->
+<div style="border-top: 1px solid rgba(15,23,42,.10); padding-top: 32px; margin-top: 40px;">
+<p style="font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--soft); margin-bottom: 14px;">関連記事</p>
+<ul style="display: grid; gap: 10px; padding: 0; list-style: none; margin: 0;">
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/soft-404-search-console-fix/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ ソフト404の原因と対処｜Search Consoleでの直し方</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/seo/page-with-redirect-search-console/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ 「ページにリダイレクトがあります」の意味と対処</a></li>
+<li style="border: 1px solid rgba(15,23,42,.08); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.96);"><a href="https://lnx.co.jp/column/web-marketing/website-renewal-inquiries-dropped/" style="font-size: 14px; font-weight: 700; color: rgba(15,23,42,.80); text-decoration: none;">→ HPリニューアル後に問い合わせが減った原因</a></li>
+</ul>
+</div>
+<!-- 著者 -->
+<div class="article-author">
+<div class="article-author__icon">🧑‍💻</div>
+<div>
+<p class="article-author__name">LnX合同会社 編集部</p>
+<p class="article-author__bio">中小企業向けのWeb集客・広告運用・SNS運用・AI活用を一気通貫で支援。現場の実務知見をもとに、実践的な情報を発信しています。</p>
+</div>
+</div>
+</article>
+</main>
+<!-- サイドバー -->
+<aside class="article-sidebar">
+<div class="sidebar-card sidebar-toc">
+<p class="sidebar-card__title">目次</p>
+<ol>
+<li><a href="#meaning">「見つかりませんでした（404）」は順位に影響するのか</a></li><li><a href="#sort">放置してよい404と、直すべき404の見分け方</a></li><li><a href="#check">404の出どころを確かめる手順</a></li><li><a href="#fix">状態別の直し方：戻す・転送する・404のままにする</a></li><li><a href="#ng">やってはいけない4つの直し方</a></li><li><a href="#after">直した後の「修正を検証」と、件数が減らないとき</a></li><li><a href="#judge">自分で直すか、相談するかの判断の目安</a></li><li><a href="#lnx-view">LnXの見解</a></li><li><a href="#faq">よくある質問</a></li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container t-footer__grid">
+      <div class="t-footer__brand">
+        <img src="../../../assets/img/logo-160.webp" alt="LnX合同会社ロゴ" class="t-footer__logo" width="160" height="160">
+        <p>LnX合同会社</p>
+        <p class="t-footer__desc">中小企業のWeb集客を、戦略から実行までワンストップで支援します。</p>
+      </div>
+      <nav class="t-footer__nav" aria-label="フッターナビゲーション">
+        <a href="../../../">TOP</a>
+        <a href="../../../company.html">会社概要</a>
+        <a href="../../../services.html">事業内容</a>
+        <a href="../../../works.html">実績</a>
+        <a href="../../../cases/">支援事例</a>
+        <a href="../../../column/">コラム</a>
+        <a href="../../../privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+            <div class="container t-footer__info">
+      <address class="t-footer__address">
+        <span>LnX合同会社</span>｜
+        <span>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</span>｜
+        <a href="../../../contact.html" style="color:#aaa;">お問い合わせはこちら</a>
+      </address>
+    </div>
+    <div class="container t-footer__copy">© 2026 LnX合同会社</div>
+  </footer>
+<div class="drawer-overlay" id="js-overlay" hidden></div>
+
+<nav class="drawer" id="js-drawer" aria-hidden="true">
+  <ul class="drawer__list">
+    <li><a href="../../../">TOP</a></li>
+    <li><a href="../../../company.html">会社概要</a></li>
+    <li><a href="../../../services.html">事業内容</a></li>
+    <li><a href="../../../works.html">実績</a></li>
+    <li><a href="../../../cases/">支援事例</a></li>
+    <li><a href="../../../column/">コラム</a></li>
+    <li><a href="../../../contact.html">お問い合わせ</a></li>
+  </ul>
+</nav>
+<script defer="" src="../../../assets/js/main.js?v=5"></script>
+<script defer="" src="../../../assets/js/column-sidebar-form.js?v=3"></script>
+</body>
+</html>
